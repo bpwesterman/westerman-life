@@ -48,9 +48,8 @@ nav button[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
 #mnav{display:none}
 @media(max-width:1080px){.top{grid-template-columns:1fr auto;gap:4px 6px;padding-block:8px 10px}#home{text-align:left}#add{grid-column:1/-1;grid-row:2;max-width:none}.tools{grid-row:1;grid-column:2;margin-right:-10px}
 #mnav{display:flex;align-items:center;border-top:1px solid var(--line);padding-left:12px;position:relative}#burger{display:grid}
-.ms{flex:1;display:flex;overflow-x:hidden;touch-action:pan-y;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);padding-inline:calc(50% - 14.5vw)}.ms::-webkit-scrollbar{display:none}
-.ms button{flex:0 0 29vw;width:29vw;min-height:48px;color:var(--mute);font-weight:500;font-size:15px;white-space:nowrap;transition:color .15s}.ms button[aria-current]{color:var(--ink);font-weight:600}
-#mnav::after{content:"";position:absolute;bottom:0;left:calc(50% + 28px - 14px);width:28px;height:2px;border-radius:2px;background:var(--ink);pointer-events:none}
+.ms{flex:1;display:flex;overflow-x:hidden;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.ms::after{content:"";flex:0 0 100%}.ms button{flex:0 0 auto;padding:0 14px;min-height:48px;color:var(--mute);font-weight:500;font-size:16px;white-space:nowrap;transition:color .15s}.ms button[aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}
 nav{display:none;position:absolute;left:0;top:100%;background:var(--card);flex-direction:column;gap:0;width:min(280px,84vw);padding:8px 0;border:1px solid var(--line);border-left:0;border-radius:0 0 8px 0;box-shadow:0 12px 28px #0003}
 nav.open{display:flex}nav button{text-align:left;font-size:17px;min-height:50px;padding:0 20px}nav button[aria-current]{background:var(--soft);box-shadow:inset 3px 0 var(--ink)}}
 @media(max-width:480px){#more{grid-template-columns:1fr 1fr}#more .w{grid-column:1/-1}}
@@ -341,7 +340,7 @@ function drawCal(){
 let stripV='',stripT=0,stripAuto=false;
 function strip(v){const m=$('#ms');if(!m)return;const h=NAV.map(([k,n])=>`<button data-a="go" data-v="${k}" ${k===v?'aria-current="page"':''}>${esc(n||pn(k))}</button>`).join('');if(m.wl!==h){m.wl=h;m.innerHTML=h}
   if(stripV!==v||!m.dataset.done){stripV=v;m.dataset.done=1;center(v,false)}}
-function center(v,smooth){const m=$('#ms'),b=m?.querySelector(`[data-v="${v}"]`);if(!b||!m.clientWidth)return;stripAuto=true;m.scrollTo({left:b.offsetLeft-m.offsetLeft-(m.clientWidth-b.offsetWidth)/2,behavior:smooth?'smooth':'auto'});setTimeout(()=>stripAuto=false,smooth?450:60)}
+function center(v,smooth){const m=$('#ms'),b=m?.querySelector(`[data-v="${v}"]`);if(!b||!m.clientWidth)return;stripAuto=true;m.scrollTo({left:b.offsetLeft-m.offsetLeft-4,behavior:smooth?'smooth':'auto'});setTimeout(()=>stripAuto=false,smooth?450:60)}
 {const m=$('#ms');let x0=null,y0=0,l0=0,dir=0;   // one swipe moves one page
   m.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;l0=m.scrollLeft;dir=0},{passive:true});
   m.addEventListener('touchmove',e=>{if(x0===null)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(!dir)dir=Math.abs(dx)>Math.abs(dy)?1:-1;if(dir===1){stripAuto=true;m.scrollLeft=l0-dx}},{passive:true});
