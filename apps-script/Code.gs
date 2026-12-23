@@ -1,11 +1,11 @@
 /**
  * Westerman Life: the back office. The website itself is on GitHub Pages.
  *
- * It runs as the person who deploys it (Stephanie), reads her Google calendars
- * (read only) and keeps everything else in a Google Sheet in her Drive called
+ * It runs as the person who deploys it (Brandon), reads the calendars in his Google
+ * account (read only) and keeps everything else in a Google Sheet in his Drive called
  * "Westerman Life data". The sheet is created the first time the app opens.
  */
-var OWNER = 'stephanie';                  // who the deploying Google account is
+var OWNER = 'brandon';                    // whose Google account owns and deploys this project
 var PARENTS = ['stephanie', 'brandon'];   // may move, edit and delete anything
 var LOGINS = ['stephanie', 'brandon', 'hudson'];
 
@@ -156,7 +156,7 @@ function seed_() {
       else if (/brandon/.test(t)) w = 'brandon';
       else if (/family/.test(t)) w = 'family';
       else if (/recime|meal|dinner/.test(t)) w = 'meals';
-      if (w) feeds['f' + (++n)] = { cal: c.id, name: c.main ? 'Stephanie' : c.name, who: w, on: true };
+      if (w) feeds['f' + (++n)] = { cal: c.id, name: c.main ? OWNER.charAt(0).toUpperCase() + OWNER.slice(1) : c.name, who: w, on: true };
     });
   } catch (e) {}
   return {
