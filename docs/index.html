@@ -49,7 +49,7 @@ nav button[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
 @media(max-width:1080px){.top{grid-template-columns:1fr auto;gap:4px 6px;padding-block:8px 10px}#home{text-align:left}#add{grid-column:1/-1;grid-row:2;max-width:none}.tools{grid-row:1;grid-column:2;margin-right:-10px}
 #mnav{display:flex;align-items:center;border-top:1px solid var(--line);padding-left:12px;position:relative}#burger{display:grid}
 .ms{flex:1;display:flex;overflow-x:hidden;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
-.ms::after{content:"";flex:0 0 100%}.ms button{flex:0 0 auto;padding:0 14px;min-height:48px;color:var(--mute);font-weight:500;font-size:16px;white-space:nowrap;transition:color .15s}.ms button[aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}
+.ms .sep{flex:none;width:1px;height:20px;align-self:center;background:var(--line);margin:0 6px;box-shadow:0 0 0 1px var(--line)}.ms button{flex:0 0 auto;padding:0 14px;min-height:48px;color:var(--mute);font-weight:500;font-size:16px;white-space:nowrap;transition:color .15s}.ms button[aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}
 nav{display:none;position:absolute;left:0;top:100%;background:var(--card);flex-direction:column;gap:0;width:min(280px,84vw);padding:8px 0;border:1px solid var(--line);border-left:0;border-radius:0 0 8px 0;box-shadow:0 12px 28px #0003}
 nav.open{display:flex}nav button{text-align:left;font-size:17px;min-height:50px;padding:0 20px}nav button[aria-current]{background:var(--soft);box-shadow:inset 3px 0 var(--ink)}}
 @media(max-width:480px){#more{grid-template-columns:1fr 1fr}#more .w{grid-column:1/-1}}
@@ -292,7 +292,7 @@ settings(){
   <div class="sec"><h2>Calendars</h2><p class="mute">Any calendar in Brandon's Google Calendar list can go here. To add one of Stephanie's, she shares it with him first. <b>Default</b> calendars show when the app opens; the others stay off until someone ticks them in the calendar menu on the Calendar page.</p>
   ${Object.entries(feeds()).map(([id,f])=>`<div class="fr"><input id="fn-${id}" value="${esc(f.name)}" data-a-change="fname" data-id="${id}" aria-label="Name"><span class="small ${S.feedErr[id]?'late':'mute'}" style="white-space:normal;overflow-wrap:anywhere">${esc(S.feedErr[id]||(S.ev[id]?`${S.ev[id].length} events loaded`:'Not loaded yet'))}</span><select id="fw-${id}" data-a-change="fwho" data-id="${id}" aria-label="Whose">${whoOpt(f.who)}</select><label class="row small" style="gap:6px;min-height:44px" title="Available in the app at all"><input type="checkbox" ${f.on?'checked':''} data-a-change="fon" data-id="${id}">Show</label><label class="row small" style="gap:6px;min-height:44px" title="Shown when the app opens"><input type="checkbox" ${f.def===false?'':'checked'} ${f.on?'':'disabled'} data-a-change="fdef" data-id="${id}">Default</label><button class="icb" data-a="fdel" data-id="${id}" aria-label="Remove ${esc(f.name)}">${ic('x')}</button></div>`).join('')||'<p class="empty">No calendars yet.</p>'}
   <button class="btn" data-a="fadd">${ic('plus')}Add a calendar</button></div>
-  <div class="sec"><h2>Meals and ReciMe</h2><label style="display:block;max-width:560px">Meal plan sheet<input id="ms" type="url" placeholder="Paste the Google Sheet link" value="${esc(S.V['cfg/meals']?.sheet||'')}" data-a-change="msheet"></label><p class="small ${S.mpErr?'late':'mute'}" style="white-space:normal">${esc(S.mpErr||(S.V['cfg/meals']?.sheet?`${Object.values(S.mp).flat().length} meals loaded. The sheet needs Date, Meal Type and Meal Name columns, and must be shared with Brandon's Google account.`:'The app reads every meal on this sheet and shows it on that day. A dinner typed in the app replaces the sheet\'s dinner for that night.'))}</p><button class="btn" data-a="paste">Paste a week of dinners</button>
+  <div class="sec"><h2>Meals and ReciMe</h2><label style="display:block;max-width:560px">Meal plan sheet<input id="mealsheet" type="url" placeholder="Paste the Google Sheet link" value="${esc(S.V['cfg/meals']?.sheet||'')}" data-a-change="msheet"></label><p class="small ${S.mpErr?'late':'mute'}" style="white-space:normal">${esc(S.mpErr||(S.V['cfg/meals']?.sheet?`${Object.values(S.mp).flat().length} meals loaded. The sheet needs Date, Meal Type and Meal Name columns, and must be shared with Brandon's Google account.`:'The app reads every meal on this sheet and shows it on that day. A dinner typed in the app replaces the sheet\'s dinner for that night.'))}</p><button class="btn" data-a="paste">Paste a week of dinners</button>
   <label style="display:block;max-width:560px">Link that opens when you tap a dinner<input id="rl" type="url" placeholder="Leave empty to open the ReciMe app page" value="${esc(S.V['cfg/meals']?.link||'')}" data-a-change="rlink"></label></div>
   <div class="sec"><h2>List categories</h2>${cats().map(c=>`<div class="row" style="flex-wrap:nowrap;max-width:460px"><input id="cn-${c.id}" value="${esc(c.name)}" data-a-change="cname" data-id="${c.id}" aria-label="Category name" maxlength="40"><button class="icb" data-a="cdel" data-id="${c.id}" aria-label="Delete ${esc(c.name)}">${ic('x')}</button></div>`).join('')}<button class="btn" data-a="cadd">${ic('plus')}Add a category</button></div>
   <div class="sec"><h2>Sign-in codes</h2><p class="mute">The first time Brandon or Hudson signs in with Google, the app asks for their code once. A new code also signs out every Google account that used the old one.</p><div id="codes"><button class="btn" data-a="codes">Show the codes</button></div></div>${out}`}
@@ -336,19 +336,30 @@ function drawCal(){
   for(let i=0;i<7;i++){const d=plus(a,i);h+=`<section class="day ${d===t?'now':''}" data-day="${d}" aria-label="${fmt(d,{weekday:'long',month:'long',day:'numeric'})}"><div class="dh"><b>${+d.slice(8)}</b>${fmt(d,{weekday:'short'})}${d===t?' (today)':''}</div>${mealH(d)}${rs.filter(r=>r.date===d&&show(r.who)).map(tzH).join('')}${td.filter(x=>x.date===d&&show(x.who)).map(x=>tdH(x)).join('')}${ev.filter(e=>onDay(e,d)&&show(e.who)).map(e=>evH(e,d)).join('')}</section>`}
   paint($('#cal'),`<div class="week">${h}</div>`);
 }
-/* Mobile page strip: swipe it, or tap a neighbor, to change page */
-let stripV='',stripT=0,stripAuto=false;
-function strip(v){const m=$('#ms');if(!m)return;const h=NAV.map(([k,n])=>`<button data-a="go" data-v="${k}" ${k===v?'aria-current="page"':''}>${esc(n||pn(k))}</button>`).join('');if(m.wl!==h){m.wl=h;m.innerHTML=h}
+/* Mobile page strip: loops forever, one page per gentle swipe, a hard flick glides */
+let stripV='',stripAuto=false,anim=0;const COPIES=5,MID=2;
+function strip(v){const m=$('#ms');if(!m)return;const one=c=>NAV.map(([k,n])=>`<button data-a="go" data-v="${k}" data-c="${c}" ${k===v&&c===MID?'aria-current="page"':''} tabindex="${c===MID?0:-1}">${esc(n||pn(k))}</button>`).join('')+'<i class="sep" aria-hidden="true"></i>';
+  const h=Array.from({length:COPIES},(_,c)=>one(c)).join('');if(m.wl!==h){m.wl=h;m.innerHTML=h}
   if(stripV!==v||!m.dataset.done){stripV=v;m.dataset.done=1;center(v,false)}}
-function center(v,smooth){const m=$('#ms'),b=m?.querySelector(`[data-v="${v}"]`);if(!b||!m.clientWidth)return;stripAuto=true;m.scrollTo({left:b.offsetLeft-m.offsetLeft-4,behavior:smooth?'smooth':'auto'});setTimeout(()=>stripAuto=false,smooth?450:60)}
-{const m=$('#ms');let x0=null,y0=0,l0=0,dir=0;   // one swipe moves one page
-  m.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;l0=m.scrollLeft;dir=0},{passive:true});
-  m.addEventListener('touchmove',e=>{if(x0===null)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(!dir)dir=Math.abs(dx)>Math.abs(dy)?1:-1;if(dir===1){stripAuto=true;m.scrollLeft=l0-dx}},{passive:true});
-  m.addEventListener('touchend',e=>{if(x0===null||dir!==1){x0=null;return}const dx=e.changedTouches[0].clientX-x0;x0=null;const i=NAV.findIndex(n=>n[0]===S.view),k=Math.abs(dx)>40?Math.max(0,Math.min(NAV.length-1,i+(dx<0?1:-1))):i;
-    addEventListener('click',stopTap,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stopTap,true),60);if(k===i)center(S.view,true);else go(NAV[k][0])});}
+const slot=b=>b.offsetLeft-$('#ms').offsetLeft-4;            // where a page sits when it's selected
+function glide(to,ms,done){const m=$('#ms'),from=m.scrollLeft,t0=performance.now();cancelAnimationFrame(anim);stripAuto=true;
+  const step=t=>{const k=Math.min(1,(t-t0)/ms),e=1-(1-k)**3;m.scrollLeft=from+(to-from)*e;if(k<1)anim=requestAnimationFrame(step);else{stripAuto=false;done&&done()}};anim=requestAnimationFrame(step)}
+function center(v,smooth){const m=$('#ms'),b=m?.querySelector(`[data-v="${v}"][data-c="${MID}"]`);if(!b||!m.clientWidth)return;if(smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches)glide(slot(b),380);else{cancelAnimationFrame(anim);m.scrollLeft=slot(b)}}
+{const m=$('#ms');let x0=null,y0=0,l0=0,dir=0,pts=[];
+  m.addEventListener('touchstart',e=>{const t=e.touches[0];cancelAnimationFrame(anim);x0=t.clientX;y0=t.clientY;l0=m.scrollLeft;dir=0;pts=[[t.clientX,performance.now()]]},{passive:true});
+  m.addEventListener('touchmove',e=>{if(x0===null)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(!dir&&Math.hypot(dx,dy)>6)dir=Math.abs(dx)>Math.abs(dy)?1:-1;
+    if(dir===1){m.scrollLeft=l0-dx;pts.push([t.clientX,performance.now()]);if(pts.length>6)pts.shift()}},{passive:true});
+  m.addEventListener('touchend',e=>{if(x0===null||dir!==1){x0=null;return}const x=e.changedTouches[0].clientX,dx=x-x0,now=performance.now();x0=null;
+    addEventListener('click',stopTap,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stopTap,true),60);
+    const p=pts.find(q=>now-q[1]<120)||pts[0],v=(x-p[0])/Math.max(16,now-p[1]);     // finger speed, px per ms
+    const B=[...m.querySelectorAll('button')],cur=B.findIndex(b=>b.dataset.v===S.view&&b.dataset.c==MID);let k;
+    if(Math.abs(v)>0.55){const lap=m.scrollWidth/COPIES,aim=m.scrollLeft-Math.sign(v)*Math.min(v*v/0.009,lap*0.9);k=B.reduce((best,b,i)=>Math.abs(slot(b)-aim)<Math.abs(slot(B[best])-aim)?i:best,cur)}   // hard flick: glide
+    else k=Math.abs(dx)>40?cur+(dx<0?1:-1):cur;                                    // gentle swipe: one page
+    k=Math.max(0,Math.min(B.length-1,k));const b=B[k],far=Math.abs(slot(b)-m.scrollLeft);
+    glide(slot(b),Math.min(900,260+far*0.9),()=>{if(b.dataset.v!==S.view)go(b.dataset.v,1);else center(S.view,false)})});}
 const stopTap=e=>{if(e.target.closest('#ms')){e.stopPropagation();e.preventDefault()}};
 addEventListener('resize',()=>center(S.view,false));
-function go(v,swiped){S.view=NAV.some(n=>n[0]===v)?v:'today';if(!swiped)setTimeout(()=>center(S.view,true));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded',false);window.speechSynthesis?.cancel();draw(1);scrollTo(0,0);if(v==='calendar'){cover();if(innerWidth<=940&&S.week===sunday(today()))document.querySelector('.day.now')?.scrollIntoView()}}
+function go(v,swiped){S.view=NAV.some(n=>n[0]===v)?v:'today';setTimeout(()=>center(S.view,!swiped));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded',false);window.speechSynthesis?.cancel();draw(1);scrollTo(0,0);if(v==='calendar'){cover();if(innerWidth<=940&&S.week===sunday(today()))document.querySelector('.day.now')?.scrollIntoView()}}
 
 /* ---------- Dialogs ---------- */
 const dlg=$('#dlg');let OPEN=null;
