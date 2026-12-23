@@ -99,6 +99,7 @@ main{max-width:1500px;margin:auto;padding:28px max(3vw,16px) 90px}
 @media(max-width:380px){#home{font-size:19px;gap:8px}.logo{width:32px;height:32px}.tools{gap:2px}}
 @media(max-width:480px){h1,.calbar h1{font-size:23px}.calbar .nw .btn{padding:8px 10px}.calbar .nw .icb{width:40px}}
 /* lists + settings */
+.btn.more{display:none;width:100%;margin-top:12px}@media(max-width:940px){.btn.more{display:flex}}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin:20px 0 44px}
 .card{border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px}.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}.card .row{margin-top:auto;padding-top:6px;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:14px;margin-right:10px}.sec{border-top:1px solid var(--line);padding:26px 0}.sec>*+*{margin-top:12px}
@@ -192,7 +193,7 @@ async function call(f,a={}){
 
 /* Changes show at once. They wait in a queue on this device until the server has them,
    and stay laid over anything the server sends meanwhile, so nothing flips back. */
-const S={me:null,parent:false,base:{},rev:0,q:[],V:{},n:0,busy:false,wait:0,ev:LS.get('ev',{}),mp:LS.get('mp',{}),mpErr:'',cov:null,feedErr:{},view:'today',week:sunday(today()),f:new Set(LS.get('filter',[])),find:'',cat:'',off:new Set(),pop:null};
+const S={me:null,parent:false,base:{},rev:0,q:[],V:{},n:0,busy:false,wait:0,ev:LS.get('ev',{}),mp:LS.get('mp',{}),mpErr:'',cov:null,feedErr:{},view:'today',week:sunday(today()),f:new Set(LS.get('filter',[])),find:'',cat:'',extra:0,pin:false,off:new Set(),pop:null};
 function rebuild(){const v={};for(const p in S.base)if(S.base[p].d)v[p]=S.base[p].d;for(const o of S.q){if(o.d===null)delete v[o.p];else v[o.p]=merge(v[o.p]||{},o.d)}S.V=v}
 function take(docs){for(const[p,j,r]of docs)if(!S.base[p]||S.base[p].r<=r)S.base[p]={r,d:JSON.parse(j)}}
 function put(...ops){for(const[p,d]of ops)S.q.push({p,d,n:Date.now()*1000+(++S.n%1000)});keep();rebuild();draw();flush()}
@@ -339,10 +340,14 @@ function drawCal(){
     for(const day of new Set([...all('m').map(m=>m.id),...Object.keys(S.mp)]))if(meals(day).some(m=>hit(m.t+' '+m.type)))out.push([day,mealH(day)]);
     out.sort((x,y)=>x[0].localeCompare(y[0]));let last=null;
     paint($('#cal'),`<div class="col" style="max-width:640px">${out.slice(0,200).map(([d,h])=>(d!==last?(last=d,`<div class="row" style="margin-top:20px"><h3 class="grow">${d?fmt(d,{weekday:'long',month:'long',day:'numeric'}):'No day yet'}</h3>${d?`<button class="btn" data-a="jump" data-d="${d}">See that week</button>`:''}</div>`):'')+h).join('')||'<p class="empty">Nothing matches. Try fewer words.</p>'}</div>`);return}
-  const ev=events(a,b,S.off),rs=runs(a,b),td=todos(a,b),t=today();let h='';
-  for(let i=0;i<7;i++){const d=plus(a,i);h+=`<section class="day ${d===t?'now':''}" data-day="${d}" aria-label="${fmt(d,{weekday:'long',month:'long',day:'numeric'})}"><div class="dh"><b>${+d.slice(8)}</b>${fmt(d,{weekday:'short'})}${d===t?' (today)':''}</div>${mealH(d)}${rs.filter(r=>r.date===d&&show(r.who)).map(tzH).join('')}${td.filter(x=>x.date===d&&show(x.who)).map(x=>tdH(x)).join('')}${ev.filter(e=>onDay(e,d)&&show(e.who)).map(e=>evH(e,d)).join('')}</section>`}
-  paint($('#cal'),`<div class="week">${h}</div>`);
+  const n=7+(phone()?S.extra:0),z=plus(a,n-1),ev=events(a,z,S.off),rs=runs(a,z),td=todos(a,z),t=today();let h='';if(n>7)$('#wk').textContent=`${fmt(a,mo)} to ${fmt(z,mo)}`;
+  for(let i=0;i<n;i++){const d=plus(a,i);h+=`<section class="day ${d===t?'now':''}" data-day="${d}" aria-label="${fmt(d,{weekday:'long',month:'long',day:'numeric'})}"><div class="dh"><b>${+d.slice(8)}</b>${fmt(d,{weekday:'short'})}${d===t?' (today)':''}</div>${mealH(d)}${rs.filter(r=>r.date===d&&show(r.who)).map(tzH).join('')}${td.filter(x=>x.date===d&&show(x.who)).map(x=>tdH(x)).join('')}${ev.filter(e=>onDay(e,d)&&show(e.who)).map(e=>evH(e,d)).join('')}</section>`}
+  paint($('#cal'),`<div class="week">${h}</div>${phone()?'<button class="btn more" data-a="more">Show 7 more days</button>':''}`);pin();
 }
+/* Phones: open the week at today, and keep it there while calendars load, until the person scrolls */
+const phone=()=>innerWidth<=940;
+function pin(){if(!S.pin||!phone()||S.view!=='calendar')return;const el=document.querySelector('.day.now');if(!el)return;scrollTo(0,Math.max(0,el.getBoundingClientRect().top+scrollY-$("#head").offsetHeight+($("#sync").hidden?0:$("#sync").offsetHeight)-8))}
+for(const k of['touchmove','wheel','keydown'])addEventListener(k,e=>{if(!e.target.closest?.('#ms'))S.pin=false},{passive:true,capture:true});
 /* Mobile page strip: loops forever, one page per gentle swipe, a hard flick glides */
 let stripV='',stripAuto=false,anim=0;const COPIES=5,MID=2;
 function strip(v){const m=$('#ms');if(!m)return;const one=c=>NAV.map(([k,n])=>`<button data-a="go" data-v="${k}" data-c="${c}" ${k===v&&c===MID?'aria-current="page"':''} tabindex="${c===MID?0:-1}">${esc(n||pn(k))}</button>`).join('')+'<i class="sep" aria-hidden="true"></i>';
@@ -366,7 +371,7 @@ function center(v,smooth){const m=$('#ms'),b=m?.querySelector(`[data-v="${v}"][d
     glide(slot(b),Math.min(900,260+far*0.9),()=>{if(b.dataset.v!==S.view)go(b.dataset.v,1);else center(S.view,false)})});}
 const stopTap=e=>{if(e.target.closest('#ms')){e.stopPropagation();e.preventDefault()}};
 addEventListener('resize',()=>center(S.view,false));
-function go(v,swiped){S.view=NAV.some(n=>n[0]===v)?v:'today';setTimeout(()=>center(S.view,!swiped));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded',false);window.speechSynthesis?.cancel();draw(1);scrollTo(0,0);if(v==='calendar'){cover();if(innerWidth<=940&&S.week===sunday(today()))document.querySelector('.day.now')?.scrollIntoView()}}
+function go(v,swiped){S.view=NAV.some(n=>n[0]===v)?v:'today';setTimeout(()=>center(S.view,!swiped));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded',false);window.speechSynthesis?.cancel();draw(1);scrollTo(0,0);if(v==='calendar'){cover();S.pin=S.week===sunday(today());S.extra=0;drawCal()}}
 
 /* ---------- Dialogs ---------- */
 const dlg=$('#dlg');let OPEN=null;
@@ -426,7 +431,7 @@ check(e,x,y){const r=run(e.dataset.key),i=e.dataset.i;if(!r)return;const on=!r.c
   put(['r/'+r.key,{...runDoc(r),checks:ch}]);if(full)finished(r)},
 again:e=>{const r=run(e.dataset.key);r&&celebrate(r.l)},yay(){$('#party').remove();fx.stop();try{speechSynthesis.cancel()}catch{}},
 say(){const d=today(),w='juliette',a=[...runs(d,d).filter(r=>r.who===w).flatMap(r=>r.items.filter(i=>!r.checks[i.i]).map(i=>i.t)),...todos(d,d).filter(i=>i.who===w&&!i.done).map(i=>i.t)],ev=events(d,d).filter(e=>onDay(e,d)&&e.who.some(x=>x===w||x==='family'));say(`Hi ${pn(w)}. ${a.length?'Here is what to do. '+a.join('. '):'You are all done'}. ${ev.length?'Today you have '+ev.map(e=>e.t+(e.a?'':' at '+clock(e.s))).join('. '):''}`)},
-wk(e){const n=+e.dataset.n;S.week=n?plus(S.week,n):sunday(today());drawCal();cover()},cals(e){S.pop=S.pop===e.dataset.w?null:e.dataset.w;drawCal();$(`.car[data-w="${e.dataset.w}"]`)?.focus()},jump(e){S.week=sunday(e.dataset.d);S.find='';$('#find').value='';draw(1);cover()},
+wk(e){const n=+e.dataset.n;S.week=n?plus(S.week,n):sunday(today());S.extra=0;S.pin=!n;if(n)scrollTo(0,0);drawCal();cover()},more(){S.extra+=7;S.pin=false;drawCal();cover()},cals(e){S.pop=S.pop===e.dataset.w?null:e.dataset.w;drawCal();$(`.car[data-w="${e.dataset.w}"]`)?.focus()},jump(e){S.week=sunday(e.dataset.d);S.extra=0;S.find='';$('#find').value='';draw(1);cover()},
 who(e){const w=e.dataset.w;if(!w)S.f.clear();else S.f.has(w)?S.f.delete(w):S.f.add(w);LS.set('filter',[...S.f]);drawCal()},only(e){S.f=new Set([e.dataset.w]);LS.set('filter',[...S.f]);go('calendar')},
 cat(e){S.cat=e.dataset.c;draw(1)},
 event(e){const x=events(plus(today(),-400),plus(today(),800)).find(v=>v.k===e.dataset.k);if(!x)return;const last=plus(x.e,-1),day=s=>fmt(s,{weekday:'long',month:'long',day:'numeric'});
@@ -501,7 +506,7 @@ const fx=(()=>{const c=$('#fx'),g=c.getContext('2d'),calm=matchMedia('(prefers-r
 
 /* ---------- Calendars ---------- */
 let syncing=false;
-function cover(){if(!S.cov||S.week<S.cov[0]||plus(S.week,7)>S.cov[1])sync(true)}
+function cover(){if(!S.cov||S.week<S.cov[0]||plus(S.week,7+(S.extra||0))>S.cov[1])sync(true)}
 async function sync(bar){
   if(syncing||!S.me)return;const F=Object.entries(feeds()).filter(([,f])=>f.on);syncing=true;poll();
   const from=plus(S.week,-14),to=plus(S.week,42),box=$('#sync'),i=box.firstChild,s=box.lastChild,t0=performance.now(),est=LS.get('took',(F.length+1)*900+600);const M=!!S.V['cfg/meals']?.sheet,J=F.length+(M?1:0);let n=0,bad=0;
