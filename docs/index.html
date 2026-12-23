@@ -74,6 +74,14 @@ main{max-width:1500px;margin:auto;padding:28px max(3vw,16px) 90px}
 .pbar{height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin:10px 0 4px}.pbar i{display:block;height:100%;background:var(--k);transition:width .3s}
 .tops .meal{padding:8px 6px 8px 12px}.tops .meal a,.tops .meal .none{gap:14px;min-height:46px}.tops .meal .wi{width:44px;height:44px;flex:none}.tops .meal a>span{font-size:18px;line-height:1.25}.tops .mr+.mr{padding-top:6px;margin-top:6px}.tops .meal.no .none{color:var(--mute)}.tops .meal.no .wi{opacity:.55}
 .col>h2{display:flex;align-items:center;gap:10px}.hi{width:28px;height:28px;flex:none}
+.wxc{padding:0;gap:0}.wxa{flex:1;display:flex;align-items:center;gap:14px;padding:8px 6px 8px 12px;color:inherit;text-decoration:none;min-width:0}.wxa>span:not(.pop){flex:1;display:flex;flex-direction:column;line-height:1.25;min-width:0}.wxc:hover{border-color:var(--edge)}
+.seen{width:44px;align-self:stretch;display:grid;place-items:center;border-left:1px solid var(--line);color:var(--mute);border-radius:0 8px 8px 0}.seen:hover{background:var(--soft);color:var(--ink)}.seen svg{width:20px;height:20px}
+.wxlow{margin-top:28px;opacity:.85}
+details.acc>summary{list-style:none;cursor:pointer}details.acc>summary::-webkit-details-marker{display:none}
+.acc summary h2{display:flex;align-items:center;gap:10px;padding:4px 0 10px;border-bottom:1px solid var(--ink)}.acc summary h2>span:first-of-type{flex:1}.acc summary h2>svg.ic{color:var(--mute);transition:transform .2s}.acc[open] summary h2>svg.ic{transform:rotate(180deg)}
+.acc .cnt{font-size:13px;font-weight:500;color:var(--mute);background:var(--soft);border-radius:10px;padding:1px 8px;flex:none!important}.acc summary:hover h2>svg.ic{color:var(--ink)}
+.accb{padding-top:2px}.accb>h2.sub{display:flex;align-items:center;gap:10px;margin-top:28px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.famw{margin-top:40px}.famw .who{margin-top:16px}
 .tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:20px;max-width:1000px}.tops>.meal{margin-top:0;max-width:none}
 .wx{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:8px;padding:8px 16px 8px 12px;min-height:62px;color:inherit;text-decoration:none;text-align:left}a.wx:hover{border-color:var(--edge)}.wx .wi{width:44px;height:44px;flex:none}
 .wx>span:not(.pop){flex:1;display:flex;flex-direction:column;line-height:1.25}.wx small{font-size:14px;color:var(--mute)}.wx b{font-size:20px;font-weight:600}.wx b i{font-style:normal;font-weight:400;color:var(--mute)}.wx em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -166,7 +174,7 @@ const EMO=[[/bed(?!time)|sheets/,'\ud83d\udecf\ufe0f'],[/teeth|tooth|brush/,'\ud
 const emo=(t,d)=>(EMO.find(e=>e[0].test(t.toLowerCase()))||[0,d||'\u2b50'])[1];
 /* ---------- Small helpers ---------- */
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const P={menu:'M3 6h18M3 12h18M3 18h18',ref:'M20 11a8 8 0 1 0-2 6M20 4v7h-7',sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.500 18.500L20 20M4 20l1.500-1.500M18.500 5.500L20 4',moon:'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z',ok:'M4 12.500l5.500 5.500L20 6',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',pen:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',fork:'M7 3v18M4 3v6a3 3 0 0 0 6 0V3M17 21V3q-4 3-4 11h4',say:'M4 9v6h4l5 4V5L8 9zM17 8q3 4 0 8',dn:'M5 9l7 7 7-7',x:'M5 5l14 14M19 5L5 19',plus:'M12 5v14M5 12h14'};
+const P={menu:'M3 6h18M3 12h18M3 18h18',ref:'M20 11a8 8 0 1 0-2 6M20 4v7h-7',sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.500 18.500L20 20M4 20l1.500-1.500M18.500 5.500L20 4',moon:'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z',ok:'M4 12.500l5.500 5.500L20 6',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',pen:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',fork:'M7 3v18M4 3v6a3 3 0 0 0 6 0V3M17 21V3q-4 3-4 11h4',say:'M4 9v6h4l5 4V5L8 9zM17 8q3 4 0 8',dn:'M5 9l7 7 7-7',up:'M5 15l7-7 7 7',x:'M5 5l14 14M19 5L5 19',plus:'M12 5v14M5 12h14'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('wl.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('wl.'+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem('wl.'+k)}catch{}}};
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -199,7 +207,7 @@ async function call(f,a={}){
 
 /* Changes show at once. They wait in a queue on this device until the server has them,
    and stay laid over anything the server sends meanwhile, so nothing flips back. */
-const S={me:null,parent:false,base:{},rev:0,q:[],V:{},n:0,busy:false,wait:0,ev:LS.get('ev',{}),mp:LS.get('mp',{}),mpErr:'',cov:null,feedErr:{},view:'today',week:sunday(today()),f:new Set(LS.get('filter',[])),find:'',cat:'',extra:0,pin:false,off:new Set(),pop:null};
+const S={me:null,parent:false,base:{},rev:0,q:[],V:{},n:0,busy:false,wait:0,ev:LS.get('ev',{}),mp:LS.get('mp',{}),mpErr:'',cov:null,feedErr:{},view:'today',week:sunday(today()),f:new Set(LS.get('filter',[])),find:'',cat:'',extra:0,pin:false,acc:{cal:false,todo:true,fam:true},off:new Set(),pop:null};
 function rebuild(){const v={};for(const p in S.base)if(S.base[p].d)v[p]=S.base[p].d;for(const o of S.q){if(o.d===null)delete v[o.p];else v[o.p]=merge(v[o.p]||{},o.d)}S.V=v}
 function take(docs){for(const[p,j,r]of docs)if(!S.base[p]||S.base[p].r<=r)S.base[p]={r,d:JSON.parse(j)}}
 function put(...ops){for(const[p,d]of ops)S.q.push({p,d,n:Date.now()*1000+(++S.n%1000)});keep();rebuild();draw();flush()}
@@ -283,6 +291,7 @@ const foodKind=(t,type)=>{t=(t||'').toLowerCase();return/pizza|calzone|flatbread
 const foodSvg=(m,c='wi')=>`<svg class="${c}" viewBox="0 0 48 48" aria-hidden="true">${FI[foodKind(m?.t,m?.type)]}</svg>`;
 const HI={cal:'<rect x="6" y="9" width="36" height="32" rx="5" fill="#fff" stroke="#c9d0d8" stroke-width="2"/><path d="M6 14a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v5H6z" fill="#e5484d"/><path d="M15 5v8M33 5v8" stroke="#5d6670" stroke-width="3" stroke-linecap="round"/><rect x="12" y="24" width="6" height="5" rx="1" fill="#3d8fd6"/><rect x="21" y="24" width="6" height="5" rx="1" fill="#c9d0d8"/><rect x="30" y="24" width="6" height="5" rx="1" fill="#c9d0d8"/><rect x="12" y="32" width="6" height="5" rx="1" fill="#c9d0d8"/><rect x="21" y="32" width="6" height="5" rx="1" fill="#f5b72e"/>',
  todo:'<rect x="9" y="7" width="30" height="36" rx="4" fill="#fff" stroke="#c9d0d8" stroke-width="2"/><rect x="17" y="4" width="14" height="7" rx="2.5" fill="#8b949e"/><rect x="14" y="17" width="6" height="6" rx="1.5" fill="#4fae3a"/><path d="M15.3 20l1.5 1.5 2.7-3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20h10" stroke="#c9d0d8" stroke-width="2.5" stroke-linecap="round"/><rect x="14" y="28" width="6" height="6" rx="1.5" fill="none" stroke="#5aa9e6" stroke-width="1.8"/><path d="M24 31h10" stroke="#c9d0d8" stroke-width="2.5" stroke-linecap="round"/>',
+ fam:'<path d="M6 22L24 8l18 14" stroke="#5d6670" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20v20h28V20" fill="#fff" stroke="#c9d0d8" stroke-width="2"/><circle cx="17" cy="26" r="3.2" fill="#2f5f94"/><path d="M12 38a5 5 0 0 1 10 0z" fill="#2f5f94"/><circle cx="31" cy="26" r="3.2" fill="#a03a5e"/><path d="M26 38a5 5 0 0 1 10 0z" fill="#a03a5e"/><circle cx="24" cy="30.5" r="2.4" fill="#b0601f"/><path d="M20.5 38a3.5 3.5 0 0 1 7 0z" fill="#b0601f"/>',
  late:'<circle cx="24" cy="25" r="17" fill="#fff" stroke="#c9d0d8" stroke-width="2"/><path d="M24 14v11l7 5" stroke="#e5484d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="25" r="2" fill="#5d6670"/>'};
 const hIc=k=>`<svg class="hi" viewBox="0 0 48 48" aria-hidden="true">${HI[k]}</svg>`;
 function mealH(d,big){const L=meals(d),one=L.length===1&&L[0].type==='Dinner',ed=S.parent?`<button class="icb" data-a="meal" data-d="${d}" aria-label="Change dinner">${ic('pen')}</button>`:'';
@@ -316,11 +325,11 @@ async function wxLoad(force){
   catch(e){S.wxErr=e.message==='outside'?'weather.gov only covers the United States.':'Weather is unavailable right now.'}
   wxBusy=false;if(S.view==='today'||S.view==='settings')draw();
 }
-function wxH(){const h=S.V['cfg/home'];if(!h?.lat)return S.parent?`<button class="wx wxset" data-a="go" data-v="settings">${wxSvg('part','wi')}<span><small>Weather</small>Add your home location in Settings</span></button>`:'';
+function wxH(seen){const h=S.V['cfg/home'];if(!h?.lat)return S.parent?`<button class="wx wxset" data-a="go" data-v="settings">${wxSvg('part','wi')}<span><small>Weather</small>Add your home location in Settings</span></button>`:'';
   const w=S.wx&&S.wx.key===`${(+h.lat).toFixed(3)},${(+h.lon).toFixed(3)}`?S.wx:null;if(!w){wxLoad();return S.wxErr?`<div class="wx"><span class="mute small">${esc(S.wxErr)}</span></div>`:'<div class="wx"><span class="mute small">Getting the weather\u2026</span></div>'}
   if(Date.now()-w.at>30*60000)setTimeout(()=>wxLoad(true));
   const wet=w.pop>=20||/rain|shower|storm|drizzle|snow|sleet/i.test(w.text),link=`https://forecast.weather.gov/MapClick.php?lat=${(+h.lat).toFixed(4)}&lon=${(+h.lon).toFixed(4)}`;
-  return`<a class="wx" href="${link}" target="_blank" rel="noopener" title="${esc(w.text)}. Opens the full forecast on weather.gov">${wxSvg(wxKind(w.text,w.day),'wi')}<span><small>${esc(w.city)}</small><b>${w.hi!=null?`${w.hi}\u00b0<i> / ${w.lo??'\u2013'}\u00b0</i>`:`Tonight ${w.lo}\u00b0`}</b><em>${esc(w.text)}</em></span>${wet&&w.pop?`<span class="pop" aria-label="${w.pop}% chance of rain" title="${w.pop}% chance of rain">${wxSvg('drop')}${w.pop}%</span>`:''}</a>`}
+  return`<div class="wx wxc"><a class="wxa" href="${link}" target="_blank" rel="noopener" title="${esc(w.text)}. Opens the full forecast on weather.gov">${wxSvg(wxKind(w.text,w.day),'wi')}<span><small>${esc(w.city)}</small><b>${w.hi!=null?`${w.hi}\u00b0<i> / ${w.lo??'\u2013'}\u00b0</i>`:`Tonight ${w.lo}\u00b0`}</b><em>${esc(w.text)}</em></span>${wet&&w.pop?`<span class="pop" aria-label="${w.pop}% chance of rain" title="${w.pop}% chance of rain">${wxSvg('drop')}${w.pop}%</span>`:''}</a><button class="seen" data-a="wxseen" aria-pressed="${!!seen}" aria-label="${seen?'Move the weather back to the top':'Seen it: move the weather to the bottom for today'}" title="${seen?'Move back to the top':'Seen it: move to the bottom for today'}">${ic(seen?'up':'ok')}</button></div>`}
 
 /* ---------- Pages ---------- */
 const VIEW={
@@ -328,10 +337,11 @@ today(){
   const d=today(),me=S.me,mine=w=>w===me||w==='family',h=new Date().getHours(),ev=events(d,d,S.off).filter(e=>onDay(e,d)&&e.who.some(mine)),rs=runs(d,d).filter(r=>mine(r.who)),td=todos(d,d).filter(i=>mine(i.who));
   const late=[...todos(plus(d,-30),plus(d,-1)).filter(i=>mine(i.who)&&!i.done).map(i=>tdH(i,1)),...runs(plus(d,-7),plus(d,-1)).filter(r=>mine(r.who)&&!r.done&&r.items.length).map(r=>lsH(r,1))];
   const rest=ORDER.filter(w=>!mine(w)).map(w=>{const a=runs(d,d).filter(r=>r.who===w),b=todos(d,d).filter(i=>i.who===w),n=a.reduce((s,r)=>s+r.items.length,0)+b.length,k=a.reduce((s,r)=>s+r.n,0)+b.filter(i=>i.done).length;return`<button style="${col(w)}" data-a="${w==='juliette'?'go':'only'}" data-v="juliette" data-w="${w}"><b>${esc(pn(w))}</b>${n?`${k} of ${n} done today`:'No to-dos today'}${n?`<div class="pbar"><i style="width:${100*k/n}%"></i></div>`:''}</button>`}).join('');
-  return`<h1>Good ${h<12?'morning':h<17?'afternoon':'evening'}, ${esc(pn(me))}</h1><p class="mute">${fmt(d,{weekday:'long',month:'long',day:'numeric'})}</p><div class="tops">${wxH()}${mealH(d,1)}</div>
-  <div class="two"><section class="col"><h2>${hIc('cal')}On the calendar</h2>${ev.map(e=>evH(e,d)).join('')||`<p class="empty">${S.cov?'Nothing on the calendar today.':'Loading your calendar\u2026'}</p>`}</section>
-  <section class="col"><h2>${hIc('todo')}To do today</h2>${rs.map(r=>lsH(r)).join('')}${td.map(i=>tdH(i)).join('')}${rs.length+td.length?'':'<p class="empty">No to-dos today. Add one in the box at the top.</p>'}${late.length?`<h2>${hIc('late')}Still open from earlier</h2>${late.join('')}`:''}</section></div>
-  <div class="who">${rest}</div>`},
+  const seen=LS.get('wxseen.'+me,'')===d,wx=wxH(seen),acc=(k,icon,title,n,body)=>`<details class="acc" data-k="${k}" ${S.acc[k]?'open':''}><summary><h2>${hIc(icon)}<span>${title}</span>${n?`<span class="cnt">${n}</span>`:''}${ic('dn')}</h2></summary><div class="accb">${body}</div></details>`;
+  return`<h1>Good ${h<12?'morning':h<17?'afternoon':'evening'}, ${esc(pn(me))}</h1><p class="mute">${fmt(d,{weekday:'long',month:'long',day:'numeric'})}</p><div class="tops">${seen?'':wx}${mealH(d,1)}</div>
+  <div class="two"><section class="col">${acc('cal','cal','On the calendar',ev.length,ev.map(e=>evH(e,d)).join('')||`<p class="empty">${S.cov?'Nothing on the calendar today.':'Loading your calendar\u2026'}</p>`)}</section>
+  <section class="col">${acc('todo','todo','To do today',rs.length+td.length,`${rs.map(r=>lsH(r)).join('')}${td.map(i=>tdH(i)).join('')}${rs.length+td.length?'':'<p class="empty">No to-dos today. Use + To do at the top to add one.</p>'}${late.length?`<h2 class="sub">${hIc('late')}Still open from earlier</h2>${late.join('')}`:''}`)}</section></div>
+  <div class="famw">${acc('fam','fam','Family to do',0,`<div class="who">${rest}</div>`)}</div>${seen&&wx?`<div class="tops wxlow">${wx}</div>`:''}`},
 calendar(){return`<div class="calbar"><h1 id="wk"></h1><div class="nw"><button class="icb" data-a="wk" data-n="-7" aria-label="Previous week">${ic('l')}</button><button class="btn" data-a="wk" data-n="0">This week</button><button class="icb" data-a="wk" data-n="7" aria-label="Next week">${ic('r')}</button></div></div>
   <div class="calbar"><div class="chips" id="chips"></div><div class="s">${ic('find')}<input id="find" type="search" placeholder="Search everything" aria-label="Search everything" value="${esc(S.find)}"></div></div><div id="cal"></div>`},
 lists(){
@@ -529,6 +539,7 @@ async codes(){$('#codes').textContent='Getting the codes\u2026';try{const r=awai
 async newcode(e){try{showCodes(await call('newcode',{who:e.dataset.w}));toast('New code made. The old one no longer works.')}catch{toast('Could not make a new code. Try again.')}},
 homeset(e){const x=homeFind.R?.[+e.dataset.i];if(!x)return;S.wx=null;LS.del('wx');put(['cfg/home',{lat:+x.latitude.toFixed(4),lon:+x.longitude.toFixed(4),label:`${x.name}${x.admin1?', '+(ST[x.admin1]||x.admin1):''}`}]);toast('Home location saved');},
 here(){if(!navigator.geolocation)return toast('This device can\'t share its location.');toast('Finding this device\u2026');navigator.geolocation.getCurrentPosition(p=>{S.wx=null;LS.del('wx');put(['cfg/home',{lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),label:'This device\'s location'}]);toast('Home location saved')},()=>toast('Location was not shared. Search by city or ZIP instead.'),{timeout:15000})},
+wxseen(){const k='wxseen.'+S.me;LS.get(k,'')===today()?LS.del(k):LS.set(k,today());draw(1)},
 logout(){LS.del('idt');LS.del('q');LS.set('noauto',1);IDT=null;try{google.accounts.id.disableAutoSelect()}catch{}S.me=null;signIn()}
 };
 function showCodes(r){$('#codes').innerHTML=['brandon','hudson'].map(w=>`<div class="row" style="margin-bottom:8px"><span style="min-width:90px">${esc(pn(w))}</span><code>${esc(r.codes[w])}</code><button class="btn" data-a="newcode" data-w="${w}">New code</button></div>`).join('')+(/^https:/.test(r.sheet||'')?`<p><a style="color:inherit" href="${esc(r.sheet)}" target="_blank" rel="noopener">Open the Google Sheet that holds your data</a></p>`:'')}
@@ -550,6 +561,7 @@ demoWho(e){S.me=e.value;S.parent=S.me!=='hudson';e.blur();go('today')}};
 document.addEventListener('click',e=>{down=false;const b=e.target.closest('[data-a]');if(!e.target.closest('#nav,#burger')&&$('#nav').classList.contains('open'))A.burger();if(b&&A[b.dataset.a]){const r=b.getBoundingClientRect();A[b.dataset.a](b,e.detail?e.clientX:r.left+r.width/2,e.detail?e.clientY:r.top+r.height/2)}if(S.pop&&!e.target.closest('.cw,[data-a-change]')&&document.contains(e.target)){S.pop=null;if(S.view==='calendar')drawCal()}});
 document.addEventListener('change',e=>{const c=e.target.dataset?.aChange;if(c)C[c](e.target);if(e.target.id==='ra')$('#rt').dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('input',e=>{if(e.target.id==='find'){S.find=e.target.value;drawCal()}if(e.target.id==='rt')$('#rp').innerHTML=art(artKey({t:e.target.value,art:$('#ra').value}))});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(e.target.classList?.contains('acc')&&k)S.acc[k]=e.target.open;$('#main').wl=null},true);
 document.addEventListener('focusout',()=>setTimeout(()=>{if(later)draw()},0));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.pop){S.pop=null;drawCal()}if($('#party'))A.yay()}});
 
