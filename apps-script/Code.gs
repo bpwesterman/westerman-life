@@ -46,6 +46,14 @@ function api_(text) {
   return JSON.stringify(out);
 }
 
+/** Run this once from the editor (pick checkSetup, click Run). It makes Google ask for every permission the app needs. */
+function checkSetup() {
+  UrlFetchApp.fetch('https://www.google.com/generate_204', { muteHttpExceptions: true });
+  CalendarApp.getAllCalendars();
+  book_();
+  Logger.log('All set. Westerman Life can check sign-ins, read calendars and save data as ' + Session.getEffectiveUser().getEmail() + '. Now deploy a new version.');
+}
+
 /* ---------- Who is this ---------- */
 
 function props_() { return PropertiesService.getScriptProperties(); }
