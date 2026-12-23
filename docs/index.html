@@ -72,6 +72,10 @@ main{max-width:1500px;margin:auto;padding:28px max(3vw,16px) 90px}
 .lst{border:1px solid var(--line);border-radius:8px;padding:14px 16px 4px;margin:14px 0}.lst .td:last-child{border:0}
 .lhd{display:flex;align-items:baseline;gap:10px}.lhd h3{flex:1;overflow-wrap:anywhere}.lhd span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 .pbar{height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin:10px 0 4px}.pbar i{display:block;height:100%;background:var(--k);transition:width .3s}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:20px;max-width:1000px}.tops>.meal{margin-top:0;max-width:none}
+.wx{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:8px;padding:8px 16px 8px 12px;min-height:62px;color:inherit;text-decoration:none;text-align:left}a.wx:hover{border-color:var(--edge)}.wx .wi{width:44px;height:44px;flex:none}
+.wx>span:not(.pop){flex:1;display:flex;flex-direction:column;line-height:1.25}.wx small{font-size:14px;color:var(--mute)}.wx b{font-size:20px;font-weight:600}.wx b i{font-style:normal;font-weight:400;color:var(--mute)}.wx em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx .pop{display:flex;align-items:center;gap:4px;color:#2f6fb5;font-weight:600;font-size:15px}.wx .pop svg{width:16px;height:16px}[data-mode=dark] .wx .pop{color:#7fb3ec}.wxset span{font-size:15px}
 .meal{display:flex;align-items:center;margin-top:20px;border:1px solid var(--line);border-radius:8px;padding:4px 6px 4px 16px;max-width:560px}.meal a,.meal .none{flex:1;color:inherit;text-decoration:none;text-align:left;min-height:52px;display:flex;align-items:center;gap:14px;font-weight:600}.meal>a>svg,.meal .none svg{color:var(--mute)}.meal a:hover span{text-decoration:underline}
 .meal.ml{display:block;padding:4px 6px 4px 16px}.mr{display:flex;align-items:center}.mr+.mr{border-top:1px solid var(--line)}.mr i{width:20px;flex:none}.meal .add{min-height:44px;font-weight:400;color:var(--mute);gap:14px}.day .meal.ml{padding:2px 2px 2px 8px}.day .mr+.mr{border:0}.day .mr i{width:15px}.day .meal .add{min-height:32px;gap:8px;font-size:14px}
 .meal small{font-weight:400;font-size:14px;display:block;color:var(--mute)}.meal.no .none{font-weight:400;color:var(--mute)}
@@ -262,13 +266,46 @@ function mealH(d,big){const L=meals(d),one=L.length===1&&L[0].type==='Dinner',ed
   if(!L.length)return S.parent?`<div class="meal no"><button class="none" data-a="meal" data-d="${d}">${ic('fork')}Add dinner</button></div>`:big?`<div class="meal no"><span class="none">${ic('fork')}No meals planned yet</span></div>`:'';
   return`<div class="meal ml">${L.map((m,i)=>`<div class="mr"><a href="${esc(appLink(m))}" target="_blank" rel="noopener">${i?'<i></i>':ic('fork')}<span>${big||!one?`<small>${big&&one?'Dinner tonight, opens ReciMe':esc(m.type)}</small>`:''}${esc(m.t)}</span></a>${m.type==='Dinner'?ed:''}</div>`).join('')}${S.parent&&!L.some(m=>m.type==='Dinner')?`<button class="none add" data-a="meal" data-d="${d}">${ic('plus')}Add dinner</button>`:''}</div>`}
 
+/* ---------- Weather: National Weather Service (weather.gov), for the home location in Settings ---------- */
+const WXI={sun:'<circle cx="24" cy="24" r="9" fill="#f5b72e"/><g stroke="#f5b72e" stroke-width="3" stroke-linecap="round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5"/></g>',
+ moon:'<path d="M31 8a15 15 0 1 0 9 22A13 13 0 0 1 31 8z" fill="#9aa8c7"/>',
+ cloud:'<path d="M14 36h21a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8.5 8.5 0 0 0 0 18z" fill="#aab3bf"/>',
+ part:'<circle cx="18" cy="17" r="7.5" fill="#f5b72e"/><g stroke="#f5b72e" stroke-width="2.6" stroke-linecap="round"><path d="M18 3.5v3.5M4.5 17H8M8.5 7.5l2.4 2.4M27.5 7.5l-2.4 2.4"/></g><path d="M16 39h19a7.5 7.5 0 0 0 0-15 10 10 0 0 0-19-1.5 8.2 8.2 0 0 0 0 16.5z" fill="#aab3bf"/>',
+ rain:'<path d="M14 30h21a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8.5 8.5 0 0 0 0 18z" fill="#98a3b0"/><g stroke="#3d8fd6" stroke-width="3" stroke-linecap="round"><path d="M17 35l-2 6M25 35l-2 6M33 35l-2 6"/></g>',
+ storm:'<path d="M14 28h21a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8.5 8.5 0 0 0 0 18z" fill="#7d8794"/><path d="M25 27l-6 10h6l-3 9 9-13h-6l3-6z" fill="#f5b72e"/>',
+ snow:'<path d="M14 30h21a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8.5 8.5 0 0 0 0 18z" fill="#aab3bf"/><g fill="#7fb6e6"><circle cx="17" cy="38" r="2.4"/><circle cx="25" cy="41" r="2.4"/><circle cx="33" cy="38" r="2.4"/></g>',
+ fog:'<path d="M14 26h21a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8.5 8.5 0 0 0 0 18z" fill="#b5bcc6"/><g stroke="#aab3bf" stroke-width="3" stroke-linecap="round"><path d="M10 33h28M14 40h22"/></g>',
+ drop:'<path d="M24 6C17 17 13 23 13 29a11 11 0 0 0 22 0c0-6-4-12-11-23z" fill="currentColor"/>'};
+const wxSvg=(k,c='')=>`<svg class="${c}" viewBox="0 0 48 48" aria-hidden="true">${WXI[k]}</svg>`;
+const wxKind=(t,day)=>{t=t.toLowerCase();return/thunder|storm/.test(t)?'storm':/snow|sleet|flurr|ice|wintry/.test(t)?'snow':/rain|shower|drizzle/.test(t)?'rain':/fog|haze|smoke|mist/.test(t)?'fog':/partly|mostly sunny|mostly clear|few clouds|scattered clouds/.test(t)?(day?'part':'moon'):/cloud|overcast/.test(t)?'cloud':day?'sun':'moon'};
+let wxBusy=false;
+async function wxLoad(force){
+  const h=S.V['cfg/home'];if(!h?.lat||wxBusy)return;const c=LS.get('wx',null),key=`${(+h.lat).toFixed(3)},${(+h.lon).toFixed(3)}`;
+  if(!force&&c&&c.key===key&&Date.now()-c.at<30*60000){S.wx=c;return}
+  wxBusy=true;
+  try{let d;
+    if(!LIVE){const day=new Date().getHours()<18;d={city:h.label||'Sample City',day,hi:day?78:null,lo:61,text:day?'Chance Showers And Thunderstorms':'Partly Cloudy',pop:40}}
+    else{const j=async u=>{const r=await fetch(u,{headers:{Accept:'application/geo+json'}});if(!r.ok)throw new Error(r.status===404?'outside':'http');return r.json()};
+      const pt=await j(`https://api.weather.gov/points/${key}`),rl=pt.properties.relativeLocation?.properties||{},fc=await j(pt.properties.forecast),P=fc.properties.periods||[],p0=P[0],p1=P[1];
+      if(!p0)throw new Error('empty');const pops=[p0,p0.isDaytime?p1:null].filter(Boolean).map(p=>p.probabilityOfPrecipitation?.value||0);
+      d={city:rl.city?`${rl.city}, ${rl.state}`:(h.label||''),day:p0.isDaytime,hi:p0.isDaytime?p0.temperature:null,lo:p0.isDaytime?p1?.temperature:p0.temperature,text:p0.shortForecast||'',pop:Math.max(0,...pops)}}
+    S.wx={...d,key,at:Date.now()};S.wxErr='';if(LIVE)LS.set('wx',S.wx)}
+  catch(e){S.wxErr=e.message==='outside'?'weather.gov only covers the United States.':'Weather is unavailable right now.'}
+  wxBusy=false;if(S.view==='today'||S.view==='settings')draw();
+}
+function wxH(){const h=S.V['cfg/home'];if(!h?.lat)return S.parent?`<button class="wx wxset" data-a="go" data-v="settings">${wxSvg('part','wi')}<span><small>Weather</small>Add your home location in Settings</span></button>`:'';
+  const w=S.wx&&S.wx.key===`${(+h.lat).toFixed(3)},${(+h.lon).toFixed(3)}`?S.wx:null;if(!w){wxLoad();return S.wxErr?`<div class="wx"><span class="mute small">${esc(S.wxErr)}</span></div>`:'<div class="wx"><span class="mute small">Getting the weather\u2026</span></div>'}
+  if(Date.now()-w.at>30*60000)setTimeout(()=>wxLoad(true));
+  const wet=w.pop>=20||/rain|shower|storm|drizzle|snow|sleet/i.test(w.text),link=`https://forecast.weather.gov/MapClick.php?lat=${(+h.lat).toFixed(4)}&lon=${(+h.lon).toFixed(4)}`;
+  return`<a class="wx" href="${link}" target="_blank" rel="noopener" title="${esc(w.text)}. Opens the full forecast on weather.gov">${wxSvg(wxKind(w.text,w.day),'wi')}<span><small>${esc(w.city)}</small><b>${w.hi!=null?`${w.hi}\u00b0<i> / ${w.lo??'\u2013'}\u00b0</i>`:`Tonight ${w.lo}\u00b0`}</b><em>${esc(w.text)}</em></span>${wet&&w.pop?`<span class="pop" aria-label="${w.pop}% chance of rain" title="${w.pop}% chance of rain">${wxSvg('drop')}${w.pop}%</span>`:''}</a>`}
+
 /* ---------- Pages ---------- */
 const VIEW={
 today(){
   const d=today(),me=S.me,mine=w=>w===me||w==='family',h=new Date().getHours(),ev=events(d,d,S.off).filter(e=>onDay(e,d)&&e.who.some(mine)),rs=runs(d,d).filter(r=>mine(r.who)),td=todos(d,d).filter(i=>mine(i.who));
   const late=[...todos(plus(d,-30),plus(d,-1)).filter(i=>mine(i.who)&&!i.done).map(i=>tdH(i,1)),...runs(plus(d,-7),plus(d,-1)).filter(r=>mine(r.who)&&!r.done&&r.items.length).map(r=>lsH(r,1))];
   const rest=ORDER.filter(w=>!mine(w)).map(w=>{const a=runs(d,d).filter(r=>r.who===w),b=todos(d,d).filter(i=>i.who===w),n=a.reduce((s,r)=>s+r.items.length,0)+b.length,k=a.reduce((s,r)=>s+r.n,0)+b.filter(i=>i.done).length;return`<button style="${col(w)}" data-a="${w==='juliette'?'go':'only'}" data-v="juliette" data-w="${w}"><b>${esc(pn(w))}</b>${n?`${k} of ${n} done today`:'No to-dos today'}${n?`<div class="pbar"><i style="width:${100*k/n}%"></i></div>`:''}</button>`}).join('');
-  return`<h1>Good ${h<12?'morning':h<17?'afternoon':'evening'}, ${esc(pn(me))}</h1><p class="mute">${fmt(d,{weekday:'long',month:'long',day:'numeric'})}</p>${mealH(d,1)}
+  return`<h1>Good ${h<12?'morning':h<17?'afternoon':'evening'}, ${esc(pn(me))}</h1><p class="mute">${fmt(d,{weekday:'long',month:'long',day:'numeric'})}</p><div class="tops">${wxH()}${mealH(d,1)}</div>
   <div class="two"><section class="col"><h2>On the calendar</h2>${ev.map(e=>evH(e,d)).join('')||`<p class="empty">${S.cov?'Nothing on the calendar today.':'Loading your calendar\u2026'}</p>`}</section>
   <section class="col"><h2>To do today</h2>${rs.map(r=>lsH(r)).join('')}${td.map(i=>tdH(i)).join('')}${rs.length+td.length?'':'<p class="empty">No to-dos today. Add one in the box at the top.</p>'}${late.length?`<h2>Still open from earlier</h2>${late.join('')}`:''}</section></div>
   <div class="who">${rest}</div>`},
@@ -300,6 +337,7 @@ settings(){
   <div class="sec"><h2>Calendars</h2><p class="mute">Any calendar in Brandon's Google Calendar list can go here. To add one of Stephanie's, she shares it with him first. <b>Default</b> calendars show when the app opens; the others stay off until someone ticks them in the calendar menu on the Calendar page.</p>
   ${Object.entries(feeds()).map(([id,f])=>`<div class="fr"><input id="fn-${id}" value="${esc(f.name)}" data-a-change="fname" data-id="${id}" aria-label="Name"><span class="small ${S.feedErr[id]?'late':'mute'}" style="white-space:normal;overflow-wrap:anywhere">${esc(S.feedErr[id]||(S.ev[id]?`${S.ev[id].length} events loaded`:'Not loaded yet'))}</span><select id="fw-${id}" data-a-change="fwho" data-id="${id}" aria-label="Whose">${whoOpt(f.who)}</select><label class="row small" style="gap:6px;min-height:44px" title="Available in the app at all"><input type="checkbox" ${f.on?'checked':''} data-a-change="fon" data-id="${id}">Show</label><label class="row small" style="gap:6px;min-height:44px" title="Shown when the app opens"><input type="checkbox" ${f.def===false?'':'checked'} ${f.on?'':'disabled'} data-a-change="fdef" data-id="${id}">Default</label><button class="icb" data-a="fdel" data-id="${id}" aria-label="Remove ${esc(f.name)}">${ic('x')}</button></div>`).join('')||'<p class="empty">No calendars yet.</p>'}
   <button class="btn" data-a="fadd">${ic('plus')}Add a calendar</button></div>
+  <div class="sec"><h2>Home location for the weather</h2><p class="mute">${S.V['cfg/home']?.lat?`Now: ${esc(S.V['cfg/home'].label||'set')}. `:''}Today's forecast comes from the National Weather Service at weather.gov.</p><form id="hf" class="row" style="max-width:560px;flex-wrap:nowrap"><input id="hq" placeholder="City or ZIP code" aria-label="City or ZIP code" autocomplete="off"><button class="btn">Find</button></form><div id="hr"></div><button class="btn" data-a="here">Use this device's location</button></div>
   <div class="sec"><h2>Meals and ReciMe</h2><label style="display:block;max-width:560px">Meal plan sheet<input id="mealsheet" type="url" placeholder="Paste the Google Sheet link" value="${esc(S.V['cfg/meals']?.sheet||'')}" data-a-change="msheet"></label><p class="small ${S.mpErr?'late':'mute'}" style="white-space:normal">${esc(S.mpErr||(S.V['cfg/meals']?.sheet?`${Object.values(S.mp).flat().length} meals loaded. The sheet needs Date, Meal Type and Meal Name columns, and must be shared with Brandon's Google account.`:'The app reads every meal on this sheet and shows it on that day. A dinner typed in the app replaces the sheet\'s dinner for that night.'))}</p><button class="btn" data-a="paste">Paste a week of dinners</button>
   <label style="display:block;max-width:560px">Link that opens when you tap a dinner<input id="rl" type="url" placeholder="Leave empty to open the ReciMe app page" value="${esc(S.V['cfg/meals']?.link||'')}" data-a-change="rlink"></label></div>
   <div class="sec"><h2>List categories</h2>${cats().map(c=>`<div class="row" style="flex-wrap:nowrap;max-width:460px"><input id="cn-${c.id}" value="${esc(c.name)}" data-a-change="cname" data-id="${c.id}" aria-label="Category name" maxlength="40"><button class="icb" data-a="cdel" data-id="${c.id}" aria-label="Delete ${esc(c.name)}">${ic('x')}</button></div>`).join('')}<button class="btn" data-a="cadd">${ic('plus')}Add a category</button></div>
@@ -418,7 +456,7 @@ async reload(){   // fetch the newest website and data: drop saved copies, check
   const b=$('#reload');b.classList.add('spin');
   try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch{}
   try{for(const k of await caches.keys())await caches.delete(k)}catch{}
-  LS.del('ev');LS.del('mp');LS.del('took');           // calendar and meal copies; unsaved changes are kept
+  LS.del('ev');LS.del('mp');LS.del('took');LS.del('wx');           // calendar and meal copies; unsaved changes are kept
   const u=new URL(location.href);u.searchParams.set('fresh',Date.now());location.replace(u.toString())},refresh:()=>sync(true),close:()=>dlg.close(),
 tick(e,x,y){const i=S.V['i/'+e.dataset.id];if(!i)return;const on=!i.done,now=Date.now(),ch={done:on?now:null};if(on&&i.subs?.length)ch.sc=Object.fromEntries(i.subs.map(o=>[o.i,i.sc?.[o.i]||now]));if(on&&i.who==='juliette')fx.pop(x,y,true);put(['i/'+e.dataset.id,ch])},
 stick(e,x,y){const id=e.dataset.id,s=e.dataset.s,i=S.V['i/'+id];if(!i)return;const on=!i.sc?.[s],now=Date.now(),ch={sc:{[s]:on?now:null}};
@@ -466,9 +504,17 @@ fdel(e){const id=e.dataset.id,o=old('cfg/feeds')[id];put(['cfg/feeds',{[id]:null
 cadd(){const id='c'+uid();put(['cfg/cats',{[id]:{name:'New category',o:Date.now()}}]);const i=$('#cn-'+id);i?.focus();i?.select()},cdel(e){const id=e.dataset.id,o=old('cfg/cats')[id];put(['cfg/cats',{[id]:null}]);toast('Category deleted. Its lists are kept.',()=>put(['cfg/cats',{[id]:o}]))},
 async codes(){$('#codes').textContent='Getting the codes\u2026';try{const r=await call('codes');showCodes(r)}catch{$('#codes').textContent='Could not get the codes. Try again in a minute.'}},
 async newcode(e){try{showCodes(await call('newcode',{who:e.dataset.w}));toast('New code made. The old one no longer works.')}catch{toast('Could not make a new code. Try again.')}},
+homeset(e){const x=homeFind.R?.[+e.dataset.i];if(!x)return;S.wx=null;LS.del('wx');put(['cfg/home',{lat:+x.latitude.toFixed(4),lon:+x.longitude.toFixed(4),label:`${x.name}${x.admin1?', '+(ST[x.admin1]||x.admin1):''}`}]);toast('Home location saved');},
+here(){if(!navigator.geolocation)return toast('This device can\'t share its location.');toast('Finding this device\u2026');navigator.geolocation.getCurrentPosition(p=>{S.wx=null;LS.del('wx');put(['cfg/home',{lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),label:'This device\'s location'}]);toast('Home location saved')},()=>toast('Location was not shared. Search by city or ZIP instead.'),{timeout:15000})},
 logout(){LS.del('idt');LS.del('q');LS.set('noauto',1);IDT=null;try{google.accounts.id.disableAutoSelect()}catch{}S.me=null;signIn()}
 };
 function showCodes(r){$('#codes').innerHTML=['brandon','hudson'].map(w=>`<div class="row" style="margin-bottom:8px"><span style="min-width:90px">${esc(pn(w))}</span><code>${esc(r.codes[w])}</code><button class="btn" data-a="newcode" data-w="${w}">New code</button></div>`).join('')+(/^https:/.test(r.sheet||'')?`<p><a style="color:inherit" href="${esc(r.sheet)}" target="_blank" rel="noopener">Open the Google Sheet that holds your data</a></p>`:'')}
+async function homeFind(q){const box=$('#hr');box.innerHTML='<p class="mute small">Looking\u2026</p>';
+  try{let R;if(!LIVE)R=[{name:q,admin1:'Florida',latitude:30.33,longitude:-81.66,country_code:'US'}];else{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&countryCode=US`);R=(await r.json()).results||[]}
+    box.innerHTML=R.length?`<div class="col" style="max-width:560px">${R.map((x,i)=>`<button class="btn" style="justify-content:flex-start;width:100%" data-a="homeset" data-i="${i}">${esc(x.name)}${x.admin1?', '+esc(x.admin1):''}${x.postcodes?.[0]&&/^\d/.test(q)?' '+esc(q):''}</button>`).join('')}</div>`:'<p class="mute small">No places found. Try a city name or a 5-digit ZIP.</p>';homeFind.R=R}
+  catch{box.innerHTML='<p class="late small">Could not look that up. Try again.</p>'}}
+const ST={Alabama:'AL',Alaska:'AK',Arizona:'AZ',Arkansas:'AR',California:'CA',Colorado:'CO',Connecticut:'CT',Delaware:'DE','District of Columbia':'DC',Florida:'FL',Georgia:'GA',Hawaii:'HI',Idaho:'ID',Illinois:'IL',Indiana:'IN',Iowa:'IA',Kansas:'KS',Kentucky:'KY',Louisiana:'LA',Maine:'ME',Maryland:'MD',Massachusetts:'MA',Michigan:'MI',Minnesota:'MN',Mississippi:'MS',Missouri:'MO',Montana:'MT',Nebraska:'NE',Nevada:'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND',Ohio:'OH',Oklahoma:'OK',Oregon:'OR',Pennsylvania:'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD',Tennessee:'TN',Texas:'TX',Utah:'UT',Vermont:'VT',Virginia:'VA',Washington:'WA','West Virginia':'WV',Wisconsin:'WI',Wyoming:'WY'};
+document.addEventListener('submit',e=>{if(e.target.id!=='hf')return;e.preventDefault();const q=$('#hq').value.trim();if(q.length>1)homeFind(q)});
 const val=e=>e.value.trim(),C={
 pcolor:e=>put(['cfg/people',{[e.dataset.w]:{color:e.value}}]),pname:e=>val(e)&&put(['cfg/people',{[e.dataset.w]:{name:val(e)}}]),
 fname:e=>val(e)&&put(['cfg/feeds',{[e.dataset.id]:{name:val(e)}}]),fwho:e=>put(['cfg/feeds',{[e.dataset.id]:{who:e.value}}]),fon:e=>put(['cfg/feeds',{[e.dataset.id]:{on:e.checked}}]),fdef(e){const id=e.dataset.id;put(['cfg/feeds',{[id]:{def:e.checked?null:false}}]);e.checked?S.off.delete(id):S.off.add(id)},
@@ -523,7 +569,7 @@ async function sync(bar){
 const demoDB=(()=>{const t=today(),w=sunday(t),L=(a,p)=>a.map((t,i)=>({i:p+i,t})),m={};
   
   return{'cfg/people':{brandon:{name:'Brandon',color:'#2f5f94'},stephanie:{name:'Stephanie',color:'#a03a5e'},hudson:{name:'Hudson',color:'#b0601f'},juliette:{name:'Juliette',color:'#6a4c9c'},family:{name:'Family',color:'#3a7068'}},
-  'cfg/cats':{chores:{name:'Chores',o:1},trips:{name:'Trips',o:2},misc:{name:'Miscellaneous',o:3}},'cfg/meals':{link:'',sheet:'https://docs.google.com/spreadsheets/d/sample'},
+  'cfg/cats':{chores:{name:'Chores',o:1},trips:{name:'Trips',o:2},misc:{name:'Miscellaneous',o:3}},'cfg/home':{lat:30.3322,lon:-81.6557,label:'Jacksonville, FL'},'cfg/meals':{link:'',sheet:'https://docs.google.com/spreadsheets/d/sample'},
   'cfg/feeds':{f1:{cal:'1',name:'Brandon',who:'brandon',on:true},f2:{cal:'2',name:'Stephanie',who:'stephanie',on:true},f3:{cal:'3',name:'Hudson',who:'hudson',on:true},f4:{cal:'4',name:'Juliette',who:'juliette',on:true},f5:{cal:'5',name:'Family',who:'family',on:true},f6:{cal:'6',name:'Hudson Basketball',who:'hudson',on:true},f7:{cal:'7',name:'Bill Pay',who:'family',on:true,def:false}},
   'l/sat':{t:'Saturday chores',cat:'chores',who:['hudson','juliette'],days:[6],from:w,items:L(['Make your bed','Put clothes in the laundry','Vacuum your room','Wipe the bathroom sink','Take out the trash'],'s'),reward:{t:'Movie night'}},
   'l/day':{t:'My day',cat:'chores',who:['juliette'],days:[0,1,2,3,4,5,6],from:t,items:L(['Make your bed','Brush your teeth','Feed the dog','Pick up toys'],'d').map(i=>i.t==='Brush your teeth'?{...i,subs:[{i:'m',t:'Morning'},{i:'n',t:'Night'}]}:i),reward:{t:'Ice cream'}},
