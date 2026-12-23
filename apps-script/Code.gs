@@ -232,7 +232,7 @@ function kidMay_(me, path, was, d) {
   var keys = Object.keys(d), kind = path.split('/')[0], ok = function (list) {
     return keys.every(function (k) { return list.indexOf(k) >= 0; });
   };
-  if (kind === 'i') return was ? ok(['done']) : d.who === me && ok(['t', 'who', 'date', 'done', 'o']);
+  if (kind === 'i') return was ? ok(['done', 'sc']) : d.who === me && ok(['t', 'who', 'date', 'done', 'o', 'subs']);
   if (kind === 'r') {
     var part = path.slice(2).split('~');               // list ~ original day ~ person
     if (!ok(['l', 'who', 'od', 'date', 'checks'])) return false;
