@@ -45,20 +45,24 @@ nav button[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
 #sync{height:28px;background:var(--soft);position:relative;overflow:hidden;font-size:13px;display:grid;place-items:center;border-top:1px solid var(--line)}
 #sync i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .25s linear}#sync span{position:relative}
 #demo{background:var(--soft);color:var(--mute);padding:6px max(3vw,16px);font-size:14px;display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}#demo select{width:auto;min-height:36px;padding:4px 8px;color:var(--ink)}
-@media(max-width:1080px){.top{grid-template-columns:auto 1fr auto;gap:4px 6px;padding-block:8px 10px}#burger{display:grid;margin-left:-10px}#home{text-align:left}#add{grid-column:1/-1;grid-row:2;max-width:none}.tools{grid-row:1;grid-column:3;margin-right:-10px}
+#mnav{display:none}
+@media(max-width:1080px){.top{grid-template-columns:1fr auto;gap:4px 6px;padding-block:8px 10px}#home{text-align:left}#add{grid-column:1/-1;grid-row:2;max-width:none}.tools{grid-row:1;grid-column:2;margin-right:-10px}
+#mnav{display:flex;align-items:center;border-top:1px solid var(--line);padding-left:12px;position:relative}#burger{display:grid}
+.ms{flex:1;display:flex;overflow-x:hidden;touch-action:pan-y;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);padding-inline:calc(50% - 14.5vw)}.ms::-webkit-scrollbar{display:none}
+.ms button{flex:0 0 29vw;width:29vw;min-height:48px;color:var(--mute);font-weight:500;font-size:15px;white-space:nowrap;transition:color .15s}.ms button[aria-current]{color:var(--ink);font-weight:600}
+#mnav::after{content:"";position:absolute;bottom:0;left:calc(50% + 28px - 14px);width:28px;height:2px;border-radius:2px;background:var(--ink);pointer-events:none}
 nav{display:none;position:absolute;left:0;top:100%;background:var(--card);flex-direction:column;gap:0;width:min(280px,84vw);padding:8px 0;border:1px solid var(--line);border-left:0;border-radius:0 0 8px 0;box-shadow:0 12px 28px #0003}
 nav.open{display:flex}nav button{text-align:left;font-size:17px;min-height:50px;padding:0 20px}nav button[aria-current]{background:var(--soft);box-shadow:inset 3px 0 var(--ink)}}
 @media(max-width:480px){#more{grid-template-columns:1fr 1fr}#more .w{grid-column:1/-1}}
 </style>
 <header id="head"><div class="top">
-<button class="icb" id="burger" data-a="burger" aria-label="Menu" aria-expanded="false"></button>
 <button id="home" data-a="go" data-v="today"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1b1f24"/><path d="M128 214L256 118l128 96" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M146 250l40 140 70-104 70 104 40-140" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><g><circle cx="196" cy="438" r="14" fill="#2f5f94"/><circle cx="238" cy="438" r="14" fill="#a03a5e"/><circle cx="280" cy="438" r="14" fill="#b0601f"/><circle cx="322" cy="438" r="14" fill="#6a4c9c"/></g></svg>
 <span>Westerman Life</span></button>
 <nav id="nav"></nav>
 <form id="add" autocomplete="off"><div class="line"><input id="addt" placeholder="Add a to-do" aria-label="Add a to-do" maxlength="200"><button class="btn" type="submit" id="addb">Add</button></div>
 <div id="more" hidden><label class="w">For<select id="addw"></select></label><label>Day<input type="date" id="addd"></label><label id="addrl">Repeat<select id="addr"><option value="">Just once</option><option value="w">Every week</option><option value="k">Every weekday</option><option value="d">Every day</option></select></label></div></form>
 <div class="tools"><button class="icb" id="ref" data-a="refresh" aria-label="Refresh calendars" title="Refresh calendars"></button><button class="icb" id="mode" data-a="mode" aria-label="Light or dark"></button></div>
-</div><div id="sync" hidden role="status"><i></i><span></span></div></header>
+</div><div id="mnav"><button class="icb" id="burger" data-a="burger" aria-label="Menu" aria-expanded="false"></button><div class="ms" id="ms" aria-label="Pages"></div></div><div id="sync" hidden role="status"><i></i><span></span></div></header>
 <div id="demo" hidden>Preview with made-up events and to-dos. <label class="row" style="gap:6px;flex-wrap:nowrap">Signed in as <select id="demow" data-a-change="demoWho"><option value="stephanie">Stephanie</option><option value="brandon">Brandon</option><option value="hudson">Hudson</option></select></label></div>
 <style>
 main{max-width:1500px;margin:auto;padding:28px max(3vw,16px) 90px}
@@ -304,7 +308,7 @@ function draw(full){
   if(!S.me)return;const v=S.view,a=document.activeElement;
   if(drag||(down&&!full)||(!full&&shown===v&&v!=='calendar'&&$('#main').contains(a)&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))){later=true;return}later=false;
   document.body.className=(v==='juliette'?'kid ':'')+(S.parent?'can':'');document.body.style.cssText=`--kc:${kidHex()};--kt:${onInk(kidHex())}`;
-  $('#nav').innerHTML=NAV.map(([k,n])=>`<button data-a="go" data-v="${k}" ${k===v?'aria-current="page"':''}>${esc(n||pn(k))}</button>`).join('');
+  $('#nav').innerHTML=NAV.map(([k,n])=>`<button data-a="go" data-v="${k}" ${k===v?'aria-current="page"':''}>${esc(n||pn(k))}</button>`).join('');strip(v);
   const lab=a?.getAttribute?.('aria-label'),had=$('#main').contains(a)&&a.dataset?.a;
   if(shown!==v){$('#main').wl=null}if(full||shown!==v||v!=='calendar')paint($('#main'),VIEW[v]());shown=v;
   if(v==='calendar')drawCal();
@@ -333,7 +337,19 @@ function drawCal(){
   for(let i=0;i<7;i++){const d=plus(a,i);h+=`<section class="day ${d===t?'now':''}" data-day="${d}" aria-label="${fmt(d,{weekday:'long',month:'long',day:'numeric'})}"><div class="dh"><b>${+d.slice(8)}</b>${fmt(d,{weekday:'short'})}${d===t?' (today)':''}</div>${mealH(d)}${rs.filter(r=>r.date===d&&show(r.who)).map(tzH).join('')}${td.filter(x=>x.date===d&&show(x.who)).map(x=>tdH(x)).join('')}${ev.filter(e=>onDay(e,d)&&show(e.who)).map(e=>evH(e,d)).join('')}</section>`}
   paint($('#cal'),`<div class="week">${h}</div>`);
 }
-function go(v){S.view=NAV.some(n=>n[0]===v)?v:'today';$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded',false);window.speechSynthesis?.cancel();draw(1);scrollTo(0,0);if(v==='calendar'){cover();if(innerWidth<=940&&S.week===sunday(today()))document.querySelector('.day.now')?.scrollIntoView()}}
+/* Mobile page strip: swipe it, or tap a neighbor, to change page */
+let stripV='',stripT=0,stripAuto=false;
+function strip(v){const m=$('#ms');if(!m)return;const h=NAV.map(([k,n])=>`<button data-a="go" data-v="${k}" ${k===v?'aria-current="page"':''}>${esc(n||pn(k))}</button>`).join('');if(m.wl!==h){m.wl=h;m.innerHTML=h}
+  if(stripV!==v||!m.dataset.done){stripV=v;m.dataset.done=1;center(v,false)}}
+function center(v,smooth){const m=$('#ms'),b=m?.querySelector(`[data-v="${v}"]`);if(!b||!m.clientWidth)return;stripAuto=true;m.scrollTo({left:b.offsetLeft-m.offsetLeft-(m.clientWidth-b.offsetWidth)/2,behavior:smooth?'smooth':'auto'});setTimeout(()=>stripAuto=false,smooth?450:60)}
+{const m=$('#ms');let x0=null,y0=0,l0=0,dir=0;   // one swipe moves one page
+  m.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;l0=m.scrollLeft;dir=0},{passive:true});
+  m.addEventListener('touchmove',e=>{if(x0===null)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(!dir)dir=Math.abs(dx)>Math.abs(dy)?1:-1;if(dir===1){stripAuto=true;m.scrollLeft=l0-dx}},{passive:true});
+  m.addEventListener('touchend',e=>{if(x0===null||dir!==1){x0=null;return}const dx=e.changedTouches[0].clientX-x0;x0=null;const i=NAV.findIndex(n=>n[0]===S.view),k=Math.abs(dx)>40?Math.max(0,Math.min(NAV.length-1,i+(dx<0?1:-1))):i;
+    addEventListener('click',stopTap,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stopTap,true),60);if(k===i)center(S.view,true);else go(NAV[k][0])});}
+const stopTap=e=>{if(e.target.closest('#ms')){e.stopPropagation();e.preventDefault()}};
+addEventListener('resize',()=>center(S.view,false));
+function go(v,swiped){S.view=NAV.some(n=>n[0]===v)?v:'today';if(!swiped)setTimeout(()=>center(S.view,true));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded',false);window.speechSynthesis?.cancel();draw(1);scrollTo(0,0);if(v==='calendar'){cover();if(innerWidth<=940&&S.week===sunday(today()))document.querySelector('.day.now')?.scrollIntoView()}}
 
 /* ---------- Dialogs ---------- */
 const dlg=$('#dlg');let OPEN=null;
