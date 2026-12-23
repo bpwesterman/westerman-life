@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Westerman Life"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#131619" media="(prefers-color-scheme: dark)">
-<script src="config.js"></script>
+<script>document.write('<script src="config.js?v='+Date.now()+'"><\/script>')</script>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzFiMWYyNCIvPjxwYXRoIGQ9Ik0xMjggMjE0TDI1NiAxMThsMTI4IDk2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNDYgMjUwbDQwIDE0MCA3MC0xMDQgNzAgMTA0IDQwLTE0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjM2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Zz48Y2lyY2xlIGN4PSIxOTYiIGN5PSI0MzgiIHI9IjE0IiBmaWxsPSIjMmY1Zjk0Ii8+PGNpcmNsZSBjeD0iMjM4IiBjeT0iNDM4IiByPSIxNCIgZmlsbD0iI2EwM2E1ZSIvPjxjaXJjbGUgY3g9IjI4MCIgY3k9IjQzOCIgcj0iMTQiIGZpbGw9IiNiMDYwMWYiLz48Y2lyY2xlIGN4PSIzMjIiIGN5PSI0MzgiIHI9IjE0IiBmaWxsPSIjNmE0YzljIi8+PC9nPjwvc3ZnPgo=">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Lexend:wght@400;500;600;700&display=swap">
 <style>
@@ -38,29 +38,23 @@ header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;
 #home{font-size:19px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:10px}.logo{width:32px;height:32px;flex:none}[data-mode=dark] .logo rect{fill:#2a3036}
 nav{display:flex;gap:22px;align-self:stretch}nav button{min-height:44px;color:var(--mute);font-weight:500;white-space:nowrap}nav button:hover{color:var(--ink)}
 nav button[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
-#burger{display:none}.tools{display:flex}
-#add{position:relative;max-width:560px;width:100%;justify-self:end}#add .line{display:flex;gap:8px}
-#more{position:absolute;left:0;right:0;top:52px;background:var(--card);padding:14px;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0002;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#more label{font-size:14px;color:var(--mute)}#more input,#more select{color:var(--ink);margin-top:4px}
+#burger{display:none}.tools{display:flex;gap:6px;align-items:center;justify-self:end}#newtodo{min-height:40px;padding:6px 14px;gap:6px}#newtodo svg{width:18px;height:18px}#reload{color:var(--mute)}.spin svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#reload:hover{color:var(--ink)}
 #sync{height:28px;background:var(--soft);position:relative;overflow:hidden;font-size:13px;display:grid;place-items:center;border-top:1px solid var(--line)}
 #sync i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .25s linear}#sync span{position:relative}
 #demo{background:var(--soft);color:var(--mute);padding:6px max(3vw,16px);font-size:14px;display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}#demo select{width:auto;min-height:36px;padding:4px 8px;color:var(--ink)}
 #mnav{display:none}
-@media(max-width:1080px){.top{grid-template-columns:1fr auto;gap:4px 6px;padding-block:8px 10px}#home{text-align:left}#add{grid-column:1/-1;grid-row:2;max-width:none}.tools{grid-row:1;grid-column:2;margin-right:-10px}
+@media(max-width:1080px){.top{grid-template-columns:1fr auto;gap:4px 6px;padding-block:8px 10px}#home{text-align:left}.tools{grid-row:1;grid-column:2}
 #mnav{display:flex;align-items:center;border-top:1px solid var(--line);padding-left:12px;position:relative}#burger{display:grid}
 .ms{flex:1;display:flex;overflow-x:hidden;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
 .ms .sep{flex:none;width:1px;height:20px;align-self:center;background:var(--line);margin:0 6px;box-shadow:0 0 0 1px var(--line)}.ms button{flex:0 0 auto;padding:0 14px;min-height:48px;color:var(--mute);font-weight:500;font-size:16px;white-space:nowrap;transition:color .15s}.ms button[aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}
 nav{display:none;position:absolute;left:0;top:100%;background:var(--card);flex-direction:column;gap:0;width:min(280px,84vw);padding:8px 0;border:1px solid var(--line);border-left:0;border-radius:0 0 8px 0;box-shadow:0 12px 28px #0003}
 nav.open{display:flex}nav button{text-align:left;font-size:17px;min-height:50px;padding:0 20px}nav button[aria-current]{background:var(--soft);box-shadow:inset 3px 0 var(--ink)}}
-@media(max-width:480px){#more{grid-template-columns:1fr 1fr}#more .w{grid-column:1/-1}}
 </style>
 <header id="head"><div class="top">
 <button id="home" data-a="go" data-v="today"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1b1f24"/><path d="M128 214L256 118l128 96" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M146 250l40 140 70-104 70 104 40-140" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><g><circle cx="196" cy="438" r="14" fill="#2f5f94"/><circle cx="238" cy="438" r="14" fill="#a03a5e"/><circle cx="280" cy="438" r="14" fill="#b0601f"/><circle cx="322" cy="438" r="14" fill="#6a4c9c"/></g></svg>
 <span>Westerman Life</span></button>
 <nav id="nav"></nav>
-<form id="add" autocomplete="off"><div class="line"><input id="addt" placeholder="Add a to-do" aria-label="Add a to-do" maxlength="200"><button class="btn" type="submit" id="addb">Add</button></div>
-<div id="more" hidden><label class="w">For<select id="addw"></select></label><label>Day<input type="date" id="addd"></label><label id="addrl">Repeat<select id="addr"><option value="">Just once</option><option value="w">Every week</option><option value="k">Every weekday</option><option value="d">Every day</option></select></label></div></form>
-<div class="tools"><button class="icb" id="ref" data-a="refresh" aria-label="Refresh calendars" title="Refresh calendars"></button><button class="icb" id="mode" data-a="mode" aria-label="Light or dark"></button></div>
+<div class="tools"><button class="icb" id="reload" data-a="reload" aria-label="Reload Westerman Life" title="Reload with the latest version"></button><button class="btn go" id="newtodo" data-a="newtodo"></button></div>
 </div><div id="mnav"><button class="icb" id="burger" data-a="burger" aria-label="Menu" aria-expanded="false"></button><div class="ms" id="ms" aria-label="Pages"></div></div><div id="sync" hidden role="status"><i></i><span></span></div></header>
 <div id="demo" hidden>Preview with made-up events and to-dos. <label class="row" style="gap:6px;flex-wrap:nowrap">Signed in as <select id="demow" data-a-change="demoWho"><option value="stephanie">Stephanie</option><option value="brandon">Brandon</option><option value="hudson">Hudson</option></select></label></div>
 <style>
@@ -129,6 +123,12 @@ body.kid{background:var(--kc)}body.kid main{color:var(--kt);max-width:900px}body
 @keyframes pop{from{transform:scale(0) rotate(-14deg)}}@keyframes sway{50%{transform:rotate(7deg) translateY(-14px)}}@keyframes rise{to{transform:translateY(calc(-100vh - 330px)) rotate(12deg)}}
 </style>
 <main id="main"><p class="mute">Opening Westerman Life&#8230;</p></main>
+<style>
+footer{border-top:1px solid var(--line);background:var(--bg);color:var(--ink);padding:14px max(3vw,16px) calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;font-family:"Instrument Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.fb{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:132px;padding:0 12px;border:1px solid var(--line);border-radius:17px;font-size:13px;font-weight:500;background:var(--card)}.fb svg{width:15px;height:15px}.fb:hover{border-color:var(--edge)}
+.sw{display:inline-flex;height:34px;min-width:132px;padding:3px;border:1px solid var(--line);border-radius:17px;background:var(--soft)}.sw button{flex:1;border-radius:14px;font-size:13px;font-weight:500;color:var(--mute);padding:0 12px}.sw button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0003}
+</style>
+<footer><button class="fb" data-a="refresh" id="ref">Calendars</button><div class="sw" role="group" aria-label="Color mode"><button data-a="mode" data-m="dark" id="mdark">Dark</button><button data-a="mode" data-m="light" id="mlight">Light</button></div></footer>
 <dialog id="dlg"></dialog><div id="toast" hidden role="status"></div><canvas id="fx"></canvas>
 <script>
 {
@@ -313,7 +313,7 @@ function draw(full){
   if(v==='calendar')drawCal();
   if(had&&!document.contains(a)){const same=[...document.querySelectorAll(`#main [data-a="${a.dataset.a}"]`)].find(b=>['id','key','i','k','v','c'].every(x=>b.dataset[x]===a.dataset[x])&&b.getAttribute('aria-label')===lab);same?.focus({preventScroll:true})}
   if(OPEN)OPEN();
-  const s=$('#addw'),keepV=s.value||S.me;s.innerHTML=(S.parent?ORDER:[S.me]).map(w=>`<option value="${w}">${esc(pn(w))}</option>`).join('')+(S.parent?'<option value="kids">Hudson and Juliette</option>':'');s.value=keepV;if(!s.value)s.value=S.me;$('#addrl').hidden=!S.parent;
+
 }
 /* Keep each calendar menu on the screen */
 const fit=()=>document.querySelectorAll('.cw').forEach(c=>{c.querySelector('.cp').style.left=Math.min(0,document.documentElement.clientWidth-12-270-c.getBoundingClientRect().left)+'px'});addEventListener('resize',fit);
@@ -389,7 +389,18 @@ function move(ref,d){
 }
 const A={
 go:e=>go(e.dataset.v),burger(){const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)},
-mode(){setMode(document.documentElement.dataset.mode==='dark'?'light':'dark');LS.set('mode',document.documentElement.dataset.mode)},refresh:()=>sync(true),close:()=>dlg.close(),
+mode(e){setMode(e.dataset.m);LS.set('mode',e.dataset.m)},
+newtodo(){if(!S.me)return;const opts=(S.parent?ORDER:[S.me]).map(w=>`<option value="${w}" ${w===S.me?'selected':''}>${esc(pn(w))}</option>`).join('')+(S.parent?'<option value="kids">Hudson and Juliette</option>':'');
+  form(`${hd('New to-do')}<label>What<input name="t" id="tdt" required maxlength="200" autocomplete="off"></label><label>For<select name="w" id="tdw">${opts}</select></label><label>Day<input type="date" name="d" id="tdd" value="${today()}"></label>${S.parent?'<label>Repeat<select name="r" id="tdr"><option value="">Just once</option><option value="w">Every week</option><option value="k">Every weekday</option><option value="d">Every day</option></select></label>':''}<p class="small mute">Leave the day empty to keep it on the To-do lists page until you pick one.</p><button class="btn go">Add to-do</button>`,f=>{
+    const t=f.get('t').trim();if(!t)return false;const w=f.get('w'),date=f.get('d'),rep=S.parent?f.get('r'):'',W=w==='kids'?['hudson','juliette']:[w];
+    if(rep){const d=date||today();put(['l/'+uid(),{t,single:1,who:W,from:d,days:rep==='d'?[0,1,2,3,4,5,6]:rep==='k'?[1,2,3,4,5]:[dow(d)],items:[{i:'x',t}]}])}else put(...W.map(x=>['i/'+uid(),{t,who:x,date,o:Date.now()}]));
+    toast(`Added for ${W.map(pn).join(' and ')}${date?', '+(date===today()?'today':fmt(date,{weekday:'long',month:'short',day:'numeric'})):''}`)});setTimeout(()=>$('#tdt')?.focus(),50)},
+async reload(){   // fetch the newest website and data: drop saved copies, check for a new version, reload past the browser cache
+  const b=$('#reload');b.classList.add('spin');
+  try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch{}
+  try{for(const k of await caches.keys())await caches.delete(k)}catch{}
+  LS.del('ev');LS.del('mp');LS.del('took');           // calendar and meal copies; unsaved changes are kept
+  const u=new URL(location.href);u.searchParams.set('fresh',Date.now());location.replace(u.toString())},refresh:()=>sync(true),close:()=>dlg.close(),
 tick(e,x,y){const i=S.V['i/'+e.dataset.id];if(!i)return;const on=!i.done;if(on&&i.who==='juliette')fx.pop(x,y,true);put(['i/'+e.dataset.id,{done:on?Date.now():null}])},
 check(e,x,y){const r=run(e.dataset.key),i=e.dataset.i;if(!r)return;const on=!r.checks[i],full=on&&r.n+1===r.items.length&&!r.l.single;if(on&&r.who==='juliette')fx.pop(x,y,true);
   put(['r/'+r.key,{...runDoc(r),checks:{[i]:on?Date.now():null}}]);
@@ -442,16 +453,12 @@ calon(e){const id=e.dataset.id;e.checked?S.off.delete(id):S.off.add(id);
   $('#chips').wl=chipsH();drawCal()},
 cname:e=>val(e)&&put(['cfg/cats',{[e.dataset.id]:{name:val(e)}}]),rlink:e=>put(['cfg/meals',{link:val(e)}]),msheet(e){put(['cfg/meals',{sheet:val(e)||null}]);S.mp={};S.mpErr='';S.cov=null;const t=setInterval(()=>{if(!S.q.length&&!syncing){clearInterval(t);sync(true)}},300)},rmove(e){if(!e.value)return;e.blur();move('r/'+e.dataset.key,e.value)},
 async imp(e){const f=e.files[0];if(!f)return;let t=await f.text();if(/\.csv$/i.test(f.name))t=t.split(/\r?\n/).map(x=>x.match(/^\s*(?:"((?:[^"]|"")*)"|([^,]*))/).slice(1).find(v=>v!==undefined).replace(/""/g,'"')).join('\n');const b=$('#li');b.value=[...lines(b.value),...lines(t)].join('\n');toast(`${lines(t).length} to-dos imported. Check them, then save.`)},
-demoWho(e){S.me=e.value;S.parent=S.me!=='hudson';$('#addw').value='';e.blur();go('today')}};
-document.addEventListener('click',e=>{down=false;const b=e.target.closest('[data-a]');if(!e.target.closest('#nav,#burger')&&$('#nav').classList.contains('open'))A.burger();if(b&&A[b.dataset.a]){const r=b.getBoundingClientRect();A[b.dataset.a](b,e.detail?e.clientX:r.left+r.width/2,e.detail?e.clientY:r.top+r.height/2)}if(!e.target.closest('#add'))$('#more').hidden=true;if(S.pop&&!e.target.closest('.cw,[data-a-change]')&&document.contains(e.target)){S.pop=null;if(S.view==='calendar')drawCal()}});
+demoWho(e){S.me=e.value;S.parent=S.me!=='hudson';e.blur();go('today')}};
+document.addEventListener('click',e=>{down=false;const b=e.target.closest('[data-a]');if(!e.target.closest('#nav,#burger')&&$('#nav').classList.contains('open'))A.burger();if(b&&A[b.dataset.a]){const r=b.getBoundingClientRect();A[b.dataset.a](b,e.detail?e.clientX:r.left+r.width/2,e.detail?e.clientY:r.top+r.height/2)}if(S.pop&&!e.target.closest('.cw,[data-a-change]')&&document.contains(e.target)){S.pop=null;if(S.view==='calendar')drawCal()}});
 document.addEventListener('change',e=>{const c=e.target.dataset?.aChange;if(c)C[c](e.target);if(e.target.id==='ra')$('#rt').dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('input',e=>{if(e.target.id==='find'){S.find=e.target.value;drawCal()}if(e.target.id==='rt')$('#rp').innerHTML=art(artKey({t:e.target.value,art:$('#ra').value}))});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(later)draw()},0));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.pop){S.pop=null;drawCal()}$('#more').hidden=true;if($('#party'))A.yay()}});
-$('#addt').addEventListener('focus',()=>{$('#more').hidden=false;if(!$('#addd').value||$('#addd').value<today())$('#addd').value=today()});
-$('#add').addEventListener('submit',e=>{e.preventDefault();const t=$('#addt').value.trim();if(!t||!S.me)return $('#addt').focus();const w=$('#addw').value,date=$('#addd').value,rep=S.parent?$('#addr').value:'',W=w==='kids'?['hudson','juliette']:[w];
-  if(rep){const d=date||today();put(['l/'+uid(),{t,single:1,who:W,from:d,days:rep==='d'?[0,1,2,3,4,5,6]:rep==='k'?[1,2,3,4,5]:[dow(d)],items:[{i:'x',t}]}])}else put(...W.map(x=>['i/'+uid(),{t,who:x,date,o:Date.now()}]));
-  $('#addt').value='';$('#addr').value='';$('#addw').value=S.me;toast(`Added for ${W.map(pn).join(' and ')}${date?', '+(date===today()?'today':fmt(date,{weekday:'long',month:'short',day:'numeric'})):''}`)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.pop){S.pop=null;drawCal()}if($('#party'))A.yay()}});
 
 /* ---------- Drag to another day (mouse, or press and hold on a phone) ---------- */
 let press=null;
@@ -512,7 +519,7 @@ async function demoApi(text){
   return JSON.stringify(o);
 }
 /* ---------- Start ---------- */
-function setMode(m){document.documentElement.dataset.mode=m;$('#mode').innerHTML=ic(m==='dark'?'sun':'moon');$('#mode').title=m==='dark'?'Switch to light':'Switch to dark'}
+function setMode(m){document.documentElement.dataset.mode=m;$('#mdark').setAttribute('aria-pressed',m==='dark');$('#mlight').setAttribute('aria-pressed',m!=='dark')}
 function screen(h){S.me=null;shown='';$('#main').wl=null;document.body.className='';$('#main').innerHTML=`<div class="login">${h}</div>`}
 function signIn(msg){if(!LIVE)return;screen(`<h1>Westerman Life</h1><p class="mute" style="margin:12px 0 22px">Sign in with your Google account.</p><div id="gbtn" style="min-height:44px"></div><p class="late" style="white-space:normal;margin-top:14px" role="alert">${esc(msg||'')}</p>`);
   gis().then(()=>{google.accounts.id.renderButton($('#gbtn'),{theme:'outline',size:'large',shape:'rectangular',text:'signin_with',width:300});if(!LS.get('noauto',0))try{google.accounts.id.prompt()}catch{}}).catch(()=>{$('#gbtn').textContent='Could not reach Google. Check your connection, then reload.'})}
@@ -523,7 +530,8 @@ async function boot(){
   booting=false;if(r.me)S.offSet=0;if(!r.me){$('#main').innerHTML=`<div class="login"><h1>Could not open</h1><p style="margin:12px 0">Google Scripts sent back this message:</p><p class="late" style="white-space:normal">${esc(r.error||'No details.')}</p><button class="btn go" data-a="retry" style="margin-top:16px">Try again</button></div>`;return}S.me=r.me;S.parent=r.parent;S.email=r.email||'';take(r.docs);S.rev=r.rev;const k=LS.get('q',null);if(k?.me===S.me)S.q=k.q||[];rebuild();if(!S.offSet){S.offSet=1;S.off=new Set(Object.entries(feeds()).filter(([,f])=>f.def===false).map(([id])=>id))}draw(1);flush();sync(!Object.keys(S.ev).length);
 }
 A.retry=boot;
-$('#burger').innerHTML=ic('menu');$('#ref').innerHTML=ic('ref');
+$('#burger').innerHTML=ic('menu');$('#ref').insertAdjacentHTML('afterbegin',ic('ref'));$('#reload').innerHTML=ic('ref');$('#newtodo').innerHTML=ic('plus')+'To do';
+if(location.search.includes('fresh=')){const u=new URL(location.href);u.searchParams.delete('fresh');history.replaceState(null,'',u)}
 setMode(LS.get('mode',0)||document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 $('#demo').hidden=LIVE||!!window.WL_CONFIG;
 if(window.WL_CONFIG&&!LIVE)$('#main').innerHTML='<div class="login"><h1>Almost ready</h1><p class="mute" style="margin-top:12px">Setup isn\'t finished yet: the website still needs the Google Scripts link.</p></div>';else boot();
