@@ -171,8 +171,11 @@ let IDT=LS.get('idt',null),gisP=null,waiting=[];
 const jwtExp=j=>{try{return JSON.parse(atob(j.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000}catch{return 0}};
 function gis(){return gisP||=new Promise((ok,no)=>{if(window.google?.accounts?.id)return ok();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=()=>{gisP=null;no(new Error('gsi'))};document.head.append(sc)}).then(()=>google.accounts.id.initialize({client_id:CFG.CLIENT_ID,auto_select:!LS.get('noauto',0),itp_support:true,use_fedcm_for_prompt:true,
   callback:r=>{IDT={jwt:r.credential,exp:jwtExp(r.credential)};LS.set('idt',IDT);LS.del('noauto');const w=waiting;waiting=[];w.forEach(f=>f(IDT.jwt));if(!S.me)boot()}}))}
+let booting=false,renew=0;
 function idToken(){if(IDT&&IDT.exp-Date.now()>120000)return Promise.resolve(IDT.jwt);
-  return gis().then(()=>new Promise(ok=>{waiting.push(ok);if(waiting.length>1)return;try{google.accounts.id.prompt(n=>{if(n.isNotDisplayed?.()||n.isSkippedMoment?.())signIn()})}catch{signIn()}}))}
+    return gis().then(()=>new Promise(ok=>{waiting.push(ok);if(waiting.length>1)return;
+    if(!S.me)return signIn();                       // first visit: show the button straight away
+    try{google.accounts.id.prompt()}catch{}clearTimeout(renew);renew=setTimeout(()=>{if(waiting.length)signIn()},6000)}))}   // quiet renewal, else the button
 async function call(f,a={}){
   if(!LIVE)return JSON.parse(await demoApi(JSON.stringify({f,a})));
   const jwt=await idToken(),r=await fetch(CFG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({f,a,idToken:jwt})});
@@ -486,12 +489,12 @@ async function demoApi(text){
 function setMode(m){document.documentElement.dataset.mode=m;$('#mode').innerHTML=ic(m==='dark'?'sun':'moon');$('#mode').title=m==='dark'?'Switch to light':'Switch to dark'}
 function screen(h){S.me=null;shown='';$('#main').wl=null;document.body.className='';$('#main').innerHTML=`<div class="login">${h}</div>`}
 function signIn(msg){if(!LIVE)return;screen(`<h1>Westerman Life</h1><p class="mute" style="margin:12px 0 22px">Sign in with your Google account.</p><div id="gbtn" style="min-height:44px"></div><p class="late" style="white-space:normal;margin-top:14px" role="alert">${esc(msg||'')}</p>`);
-  gis().then(()=>google.accounts.id.renderButton($('#gbtn'),{theme:'outline',size:'large',shape:'rectangular',text:'signin_with',width:300})).catch(()=>{$('#gbtn').textContent='Could not reach Google. Check your connection, then reload.'})}
+  gis().then(()=>{google.accounts.id.renderButton($('#gbtn'),{theme:'outline',size:'large',shape:'rectangular',text:'signin_with',width:300});if(!LS.get('noauto',0))try{google.accounts.id.prompt()}catch{}}).catch(()=>{$('#gbtn').textContent='Could not reach Google. Check your connection, then reload.'})}
 function askCode(email){screen(`<h1>One more step</h1><p class="mute" style="margin:12px 0 20px">You're signed in as ${esc(email)}. Type your family code once, and this Google account will open Westerman Life as you from now on.</p><form id="lf"><label class="small mute">Family code<input id="lc" autocomplete="off" maxlength="12" required></label><p id="le" class="late" style="white-space:normal" role="alert"></p><button class="btn go" style="width:100%">Come in</button><button type="button" class="btn" style="width:100%" data-a="logout">Use a different Google account</button></form>`);
   $('#lf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('.go');b.disabled=true;b.textContent='Checking\u2026';try{const r=await call('login',{code:$('#lc').value});if(r.ok)return boot();$('#le').textContent=r.error}catch(x){if(x?.auth)return;$('#le').textContent='Could not reach the app. Try again.'}b.disabled=false;b.textContent='Come in'}}
 async function boot(){
-  let r;try{r=await call('boot')}catch(e){if(!e?.auth)$('#main').innerHTML='<h1>Could not open</h1><p style="margin:12px 0">Check your internet connection, then try again.</p><button class="btn go" data-a="retry">Try again</button>';return}
-  S.me=r.me;S.parent=r.parent;S.email=r.email||'';take(r.docs);S.rev=r.rev;const k=LS.get('q',null);if(k?.me===S.me)S.q=k.q||[];rebuild();draw(1);flush();sync(!Object.keys(S.ev).length);
+  if(booting)return;booting=true;let r;try{r=await call('boot')}catch(e){booting=false;if(!e?.auth)$('#main').innerHTML='<h1>Could not open</h1><p style="margin:12px 0">Check your internet connection, then try again.</p><button class="btn go" data-a="retry">Try again</button>';return}
+  booting=false;S.me=r.me;S.parent=r.parent;S.email=r.email||'';take(r.docs);S.rev=r.rev;const k=LS.get('q',null);if(k?.me===S.me)S.q=k.q||[];rebuild();draw(1);flush();sync(!Object.keys(S.ev).length);
 }
 A.retry=boot;
 $('#burger').innerHTML=ic('menu');$('#ref').innerHTML=ic('ref');
