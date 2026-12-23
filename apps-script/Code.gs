@@ -51,6 +51,7 @@ function checkSetup() {
   UrlFetchApp.fetch('https://www.google.com/generate_204', { muteHttpExceptions: true });
   CalendarApp.getAllCalendars();
   book_();
+  props_().setProperty('owner', String(Session.getEffectiveUser().getEmail()).toLowerCase());   // the website can't always see this, so save it
   Logger.log('All set. Westerman Life can check sign-ins, read calendars and save data as ' + Session.getEffectiveUser().getEmail() + '. Now deploy a new version.');
 }
 
@@ -77,7 +78,8 @@ function email_(idToken) {
 }
 
 function who_(email) {
-  if (email === String(Session.getEffectiveUser().getEmail()).toLowerCase()) return OWNER;
+  var owner = props_().getProperty('owner') || String(Session.getEffectiveUser().getEmail() || '').toLowerCase();
+  if (owner && email === owner) return OWNER;
   var known = props_().getProperty('e_' + email);
   return LOGINS.indexOf(known) >= 0 ? known : null;
 }
