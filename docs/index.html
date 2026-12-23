@@ -35,10 +35,10 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;st
 <style>
 header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .top{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px 28px;align-items:center;padding:0 max(3vw,16px);min-height:64px;max-width:1500px;margin:auto}
-#home{font-size:19px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:10px}.logo{width:32px;height:32px;flex:none}[data-mode=dark] .logo rect{fill:#2a3036}
+#home{font-size:22px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;flex:none}[data-mode=dark] .logo rect{fill:#2a3036}
 nav{display:flex;gap:22px;align-self:stretch}nav button{min-height:44px;color:var(--mute);font-weight:500;white-space:nowrap}nav button:hover{color:var(--ink)}
 nav button[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
-#burger{display:none}.tools{display:flex;gap:6px;align-items:center;justify-self:end}#newtodo{min-height:40px;padding:6px 14px;gap:6px}#newtodo svg{width:18px;height:18px}#reload{color:var(--mute)}.spin svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#reload:hover{color:var(--ink)}
+#burger{display:none}.tools{display:flex;gap:6px;align-items:center;justify-self:end}#newtodo{min-height:34px;padding:4px 10px 4px 8px;gap:4px;font-size:14px;border-radius:6px}#newtodo svg{width:15px;height:15px}#reload{color:var(--mute)}.spin svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#reload:hover{color:var(--ink)}
 #sync{height:28px;background:var(--soft);position:relative;overflow:hidden;font-size:13px;display:grid;place-items:center;border-top:1px solid var(--line)}
 #sync i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .25s linear}#sync span{position:relative}
 #demo{background:var(--soft);color:var(--mute);padding:6px max(3vw,16px);font-size:14px;display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}#demo select{width:auto;min-height:36px;padding:4px 8px;color:var(--ink)}
@@ -95,6 +95,7 @@ main{max-width:1500px;margin:auto;padding:28px max(3vw,16px) 90px}
 [data-drag]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.can .week [data-drag]{cursor:grab}
 .ghost{position:fixed;z-index:60;pointer-events:none;box-shadow:0 8px 22px #0004;margin:0;left:0;top:0;background:var(--card)!important;border-radius:5px}.lift{opacity:.3}
 @media(max-width:940px){.week{grid-template-columns:1fr}.day{min-height:0;padding:14px 14px 16px;gap:6px;border-left:0;border-top:1px solid var(--line);scroll-margin-top:122px}.day:first-child{border-top:0}.day .ev,.day .td,.tz,.day .meal a,.day .meal .none{font-size:16px}.day .ev{display:flex;padding:8px 12px}.day .ev time{font-size:14px}.day .td .ck{width:38px;height:44px}.day .td .ck i{width:20px;height:20px}.day .td .t{min-height:44px;padding:11px 0}.tz{padding:10px 12px}.tz span{font-size:14px}.day .meal .icb,.day .meal a,.day .meal .none{min-height:44px}.day .meal .icb{width:44px}.chip{min-height:44px}.calbar .s{max-width:none}}
+@media(max-width:380px){#home{font-size:19px;gap:8px}.logo{width:32px;height:32px}.tools{gap:2px}}
 @media(max-width:480px){h1,.calbar h1{font-size:23px}.calbar .nw .btn{padding:8px 10px}.calbar .nw .icb{width:40px}}
 /* lists + settings */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin:20px 0 44px}
