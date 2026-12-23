@@ -95,8 +95,11 @@ details.acc>summary{list-style:none;cursor:pointer}details.acc>summary::-webkit-
 .empty{color:var(--mute);padding:14px 0}
 /* week */
 .calbar{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.calbar h1{margin-right:auto}.calbar .nw{display:flex;gap:2px}.calbar .s{position:relative;flex:1 1 220px;max-width:320px;margin-left:auto}.calbar .s svg{position:absolute;left:12px;top:12px;color:var(--mute)}.calbar .s input{padding-left:40px}
+.calctl{position:sticky;top:var(--hh,64px);z-index:12;background:var(--bg);margin:-28px 0 14px;padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.cr1{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}.cr1 h1{margin-right:auto;font-size:26px}.cr1 .nw{display:flex;gap:2px}.cr1 .s{position:relative;flex:0 1 300px}.cr1 .s>svg{position:absolute;left:12px;top:12px;color:var(--mute)}.cr1 .s input{padding-left:40px}.sbtn{display:none}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:6px;border:1px solid var(--line);font-size:15px;color:var(--mute)}.chip:hover{border-color:var(--edge)}.chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:500;background:var(--soft)}
 .cw{position:relative;display:flex}.cw .chip{padding-right:4px;border-right:0;border-radius:6px 0 0 6px}.cw .car{width:32px;border:1px solid var(--line);border-left:0;border-radius:0 6px 6px 0;display:grid;place-items:center;color:var(--mute)}.cw .car svg{width:14px;height:14px}.cw .chip[aria-pressed=true]+.car{border-color:var(--ink);background:var(--soft)}
+.cpl label{display:flex;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid var(--line);font-size:17px}.cpl input{width:22px;min-height:22px;accent-color:var(--k)}
 .cp{display:none;position:absolute;top:100%;left:0;z-index:15;width:270px;padding-top:6px}.cp>div{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0002;padding:10px 14px}.cp p{font-size:14px;color:var(--mute);padding-bottom:4px}.cp label{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;overflow-wrap:anywhere;line-height:1.25}.cp input{flex:none;accent-color:var(--k)}
 .cw.open .cp{display:block}@media(hover:hover){.cw:hover .cp{display:block}.chips:hover .cw.open:not(:hover) .cp{display:none}}
 .week{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -113,6 +116,11 @@ details.acc>summary{list-style:none;cursor:pointer}details.acc>summary::-webkit-
 @media(max-width:940px){.week{grid-template-columns:1fr}.day{min-height:0;padding:14px 14px 16px;gap:6px;border-left:0;border-top:1px solid var(--line);scroll-margin-top:122px}.day:first-child{border-top:0}.day .ev,.day .td,.tz,.day .meal a,.day .meal .none{font-size:16px}.day .ev{display:flex;padding:8px 12px}.day .ev time{font-size:14px}.day .td .ck{width:38px;height:44px}.day .td .ck i{width:20px;height:20px}.day .td .t{min-height:44px;padding:11px 0}.tz{padding:10px 12px}.tz span{font-size:14px}.day .meal .icb,.day .meal a,.day .meal .none{min-height:44px}.day .meal .icb{width:44px}.chip{min-height:44px}.calbar .s{max-width:none}}
 @media(max-width:380px){#home{font-size:19px;gap:8px}.logo{width:32px;height:32px}.tools{gap:2px}}
 @media(max-width:480px){h1,.calbar h1{font-size:23px}.calbar .nw .btn{padding:8px 10px}.calbar .nw .icb{width:40px}}
+@media(max-width:940px){.calctl{margin:-28px calc(-1*max(3vw,16px)) 12px;padding:6px max(3vw,16px) 8px;box-shadow:0 6px 12px -10px #0004}
+.cr1{flex-wrap:nowrap;gap:2px;margin-bottom:6px}.cr1 h1{font-size:18px;white-space:nowrap}.cr1 .tw{padding:6px 10px;min-height:36px;font-size:14px}.cr1 .nw .icb{width:38px;height:40px}.cr1 .tw::after{content:"Today"}.cr1 .tw{font-size:0}.cr1 .tw::after{font-size:14px}
+.sbtn{display:grid;margin-right:-8px}.cr1 .s{display:none}.calctl.finding .cr1{flex-wrap:wrap}.calctl.finding .cr1 .s{display:block;flex:1 1 100%;order:9;margin-top:6px}
+.calctl .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(3vw,16px));padding:2px max(3vw,16px);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}.calctl .chips::-webkit-scrollbar{display:none}
+.calctl .chip{min-height:38px;white-space:nowrap;flex:none}.calctl .cw{flex:none}.calctl .cw .car{width:30px}.calctl .cp{display:none!important}}
 /* lists + settings */
 .btn.more{display:none;width:100%;margin-top:12px}@media(max-width:940px){.btn.more{display:flex}}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin:20px 0 44px}
@@ -211,7 +219,7 @@ async function call(f,a={}){
 
 /* Changes show at once. They wait in a queue on this device until the server has them,
    and stay laid over anything the server sends meanwhile, so nothing flips back. */
-const S={me:null,parent:false,base:{},rev:0,q:[],V:{},n:0,busy:false,wait:0,ev:LS.get('ev',{}),mp:LS.get('mp',{}),mpErr:'',cov:null,feedErr:{},view:'today',week:sunday(today()),f:new Set(LS.get('filter',[])),find:'',cat:'',extra:0,pin:false,acc:{cal:false,todo:true,fam:true},off:new Set(),pop:null};
+const S={me:null,parent:false,base:{},rev:0,q:[],V:{},n:0,busy:false,wait:0,ev:LS.get('ev',{}),mp:LS.get('mp',{}),mpErr:'',cov:null,feedErr:{},view:'today',week:sunday(today()),f:new Set(LS.get('filter',[])),find:'',findOpen:false,cat:'',extra:0,pin:false,acc:{cal:false,todo:true,fam:true},off:new Set(),pop:null};
 function rebuild(){const v={};for(const p in S.base)if(S.base[p].d)v[p]=S.base[p].d;for(const o of S.q){if(o.d===null)delete v[o.p];else v[o.p]=merge(v[o.p]||{},o.d)}S.V=v}
 function take(docs){for(const[p,j,r]of docs)if(!S.base[p]||S.base[p].r<=r)S.base[p]={r,d:JSON.parse(j)}}
 function put(...ops){for(const[p,d]of ops)S.q.push({p,d,n:Date.now()*1000+(++S.n%1000)});keep();rebuild();draw();flush()}
@@ -354,8 +362,8 @@ today(){
   <div class="two"><section class="col">${acc('cal','cal','On the calendar',ev.length,ev.map(e=>evH(e,d)).join('')||`<p class="empty">${S.cov?'Nothing on the calendar today.':'Loading your calendar\u2026'}</p>`)}</section>
   <section class="col">${acc('todo','todo','To do today',rs.length+td.length,`${rs.map(r=>lsH(r)).join('')}${td.map(i=>tdH(i)).join('')}${rs.length+td.length?'':'<p class="empty">No to-dos today. Use + To do at the top to add one.</p>'}${late.length?`<h2 class="sub">${hIc('late')}Still open from earlier</h2>${late.join('')}`:''}`)}</section></div>
   <div class="famw">${acc('fam','fam','Family to do',0,`<div class="who">${rest}</div>`)}</div>${seen&&wx?`<div class="tops wxlow">${wx}</div>`:''}`},
-calendar(){return`<div class="calbar"><h1 id="wk"></h1><div class="nw"><button class="icb" data-a="wk" data-n="-7" aria-label="Previous week">${ic('l')}</button><button class="btn" data-a="wk" data-n="0">This week</button><button class="icb" data-a="wk" data-n="7" aria-label="Next week">${ic('r')}</button></div></div>
-  <div class="calbar"><div class="chips" id="chips"></div><div class="s">${ic('find')}<input id="find" type="search" placeholder="Search everything" aria-label="Search everything" value="${esc(S.find)}"></div></div><div id="cal"></div>`},
+calendar(){return`<div class="calctl ${S.findOpen||S.find?'finding':''}"><div class="cr1"><h1 id="wk"></h1><div class="nw"><button class="icb" data-a="wk" data-n="-7" aria-label="Previous week">${ic('l')}</button><button class="btn tw" data-a="wk" data-n="0">This week</button><button class="icb" data-a="wk" data-n="7" aria-label="Next week">${ic('r')}</button></div><button class="icb sbtn" data-a="sfind" aria-label="Search" aria-expanded="${!!(S.findOpen||S.find)}">${ic(S.findOpen||S.find?'x':'find')}</button><div class="s">${ic('find')}<input id="find" type="search" placeholder="Search everything" aria-label="Search everything" value="${esc(S.find)}"></div></div>
+  <div class="chips" id="chips"></div></div><div id="cal"></div>`},
 lists(){
   const L=all('l').sort((a,b)=>a.t.localeCompare(b.t)),big=L.filter(l=>!l.single&&(!S.cat||l.cat===S.cat)),rep=L.filter(l=>l.single),d=today(),open=all('i').filter(i=>!i.done&&(S.parent||i.who===S.me||i.who==='family')),nd=open.filter(i=>!i.date),up=open.filter(i=>i.date>=d).sort((a,b)=>a.date.localeCompare(b.date));
   const when=l=>!l.days?.length?'Used when you put it on a day':l.days.length===7?'Every day':l.days.join()==='1,2,3,4,5'?'Every weekday':'Every '+l.days.map(x=>DAYS[x]).join(', ');
@@ -414,7 +422,7 @@ const chipsH=()=>`<button class="chip" style="--c:var(--ink)" data-a="who" data-
     return F.length&&show(w)?`<div class="cw ${S.pop===w?'open':''}" style="${col(w)}">${b}<button class="car" data-a="cals" data-w="${w}" aria-expanded="${S.pop===w}" aria-label="Choose ${esc(pn(w))}'s calendars">${ic('dn')}</button><div class="cp"><div><p>Calendars to show</p>${F.map(([id,f])=>`<label><input type="checkbox" id="co-${esc(id)}" data-a-change="calon" data-id="${esc(id)}" ${S.off.has(id)?'':'checked'}>${esc(f.name)}</label>`).join('')}</div></div></div>`:b}).join('');
 function drawCal(){
   const a=S.week,b=plus(a,6),q=S.find.trim().toLowerCase(),mo={month:'short',day:'numeric'};
-  $('#wk').textContent=`${fmt(a,mo)} to ${fmt(b,a.slice(0,7)===b.slice(0,7)?{day:'numeric'}:mo)}`;
+  $('#wk').textContent=`${fmt(a,mo)} ${phone()?'\u2013':'to'} ${fmt(b,a.slice(0,7)===b.slice(0,7)?{day:'numeric'}:mo)}`;
   paint($('#chips'),chipsH());fit();
   if(q){
     const hit=t=>q.split(/\s+/).every(x=>t.toLowerCase().includes(x)),f=plus(today(),-60),t=plus(today(),120),out=[];
@@ -424,13 +432,13 @@ function drawCal(){
     for(const day of new Set([...all('m').map(m=>m.id),...Object.keys(S.mp)]))if(meals(day).some(m=>hit(m.t+' '+m.type)))out.push([day,mealH(day)]);
     out.sort((x,y)=>x[0].localeCompare(y[0]));let last=null;
     paint($('#cal'),`<div class="col" style="max-width:640px">${out.slice(0,200).map(([d,h])=>(d!==last?(last=d,`<div class="row" style="margin-top:20px"><h3 class="grow">${d?fmt(d,{weekday:'long',month:'long',day:'numeric'}):'No day yet'}</h3>${d?`<button class="btn" data-a="jump" data-d="${d}">See that week</button>`:''}</div>`):'')+h).join('')||'<p class="empty">Nothing matches. Try fewer words.</p>'}</div>`);return}
-  const n=7+(phone()?S.extra:0),z=plus(a,n-1),ev=events(a,z,S.off),rs=runs(a,z),td=todos(a,z),t=today();let h='';if(n>7)$('#wk').textContent=`${fmt(a,mo)} to ${fmt(z,mo)}`;
+  const n=7+(phone()?S.extra:0),z=plus(a,n-1),ev=events(a,z,S.off),rs=runs(a,z),td=todos(a,z),t=today();let h='';if(n>7)$('#wk').textContent=`${fmt(a,mo)} \u2013 ${fmt(z,mo)}`;
   for(let i=0;i<n;i++){const d=plus(a,i);h+=`<section class="day ${d===t?'now':''}" data-day="${d}" aria-label="${fmt(d,{weekday:'long',month:'long',day:'numeric'})}"><div class="dh"><b>${+d.slice(8)}</b>${fmt(d,{weekday:'short'})}${d===t?' (today)':''}</div>${mealH(d)}${rs.filter(r=>r.date===d&&show(r.who)).map(tzH).join('')}${td.filter(x=>x.date===d&&show(x.who)).map(x=>tdH(x)).join('')}${ev.filter(e=>onDay(e,d)&&show(e.who)).map(e=>evH(e,d)).join('')}</section>`}
   paint($('#cal'),`<div class="week">${h}</div>${phone()?'<button class="btn more" data-a="more">Show 7 more days</button>':''}`);pin();
 }
 /* Phones: open the week at today, and keep it there while calendars load, until the person scrolls */
 const phone=()=>innerWidth<=940;
-function pin(){if(!S.pin||!phone()||S.view!=='calendar')return;const el=document.querySelector('.day.now');if(!el)return;scrollTo(0,Math.max(0,el.getBoundingClientRect().top+scrollY-$("#head").offsetHeight+($("#sync").hidden?0:$("#sync").offsetHeight)-8))}
+function pin(){if(!S.pin||!phone()||S.view!=='calendar')return;const el=document.querySelector('.day.now');if(!el)return;scrollTo(0,Math.max(0,el.getBoundingClientRect().top+scrollY-$("#head").offsetHeight+($("#sync").hidden?0:$("#sync").offsetHeight)-($('.calctl')?.offsetHeight||0)-8))}
 for(const k of['touchmove','wheel','keydown'])addEventListener(k,e=>{if(!e.target.closest?.('#ms'))S.pin=false},{passive:true,capture:true});
 /* Mobile page strip: loops forever, one page per gentle swipe, a hard flick glides */
 let stripV='',stripAuto=false,anim=0;const COPIES=5,MID=2;
@@ -515,7 +523,9 @@ check(e,x,y){const r=run(e.dataset.key),i=e.dataset.i;if(!r)return;const on=!r.c
   put(['r/'+r.key,{...runDoc(r),checks:ch}]);if(full)finished(r)},
 again:e=>{const r=run(e.dataset.key);r&&celebrate(r.l)},yay(){$('#party').remove();fx.stop();try{speechSynthesis.cancel()}catch{}},
 say(){const d=today(),w='juliette',a=[...runs(d,d).filter(r=>r.who===w).flatMap(r=>r.items.filter(i=>!r.checks[i.i]).map(i=>i.t)),...todos(d,d).filter(i=>i.who===w&&!i.done).map(i=>i.t)],ev=events(d,d).filter(e=>onDay(e,d)&&e.who.includes(w));say(`Hi ${pn(w)}. ${a.length?'Here is what to do. '+a.join('. '):'You are all done'}. ${ev.length?'Today you have '+ev.map(e=>e.t+(e.a?'':' at '+clock(e.s))).join('. '):''} ${kidWx().text||''}`)},
-wk(e){const n=+e.dataset.n;S.week=n?plus(S.week,n):sunday(today());S.extra=0;S.pin=!n;if(n)scrollTo(0,0);drawCal();cover()},more(){S.extra+=7;S.pin=false;drawCal();cover()},cals(e){S.pop=S.pop===e.dataset.w?null:e.dataset.w;drawCal();$(`.car[data-w="${e.dataset.w}"]`)?.focus()},jump(e){S.week=sunday(e.dataset.d);S.extra=0;S.find='';$('#find').value='';draw(1);cover()},
+wk(e){const n=+e.dataset.n;S.week=n?plus(S.week,n):sunday(today());S.extra=0;S.pin=!n;if(n)scrollTo(0,0);drawCal();cover()},more(){S.extra+=7;S.pin=false;drawCal();cover()},cals(e){const w=e.dataset.w;if(phone()){const live=()=>{const F=Object.entries(feeds()).filter(([,f])=>f.on&&f.who===w);dlg.innerHTML=`<div class="in">${hd(pn(w)+"'s calendars")}<p class="mute small">Choose which of ${esc(pn(w))}'s calendars show on the Calendar page.</p><div class="cpl" style="${col(w)}">${F.map(([id,f])=>`<label><input type="checkbox" id="co-${esc(id)}" data-a-change="calon" data-id="${esc(id)}" ${S.off.has(id)?'':'checked'}>${esc(f.name)}</label>`).join('')}</div><button class="btn go" data-a="close" style="width:100%">Done</button></div>`};pop('',null);live();return}
+  S.pop=S.pop===w?null:w;drawCal();$(`.car[data-w="${w}"]`)?.focus()},
+sfind(){S.findOpen=!(S.findOpen||S.find);if(!S.findOpen){S.find=''}S.pin=false;draw(1);scrollTo(0,0);if(S.findOpen)setTimeout(()=>$('#find')?.focus(),30)},jump(e){S.week=sunday(e.dataset.d);S.extra=0;S.find='';$('#find').value='';draw(1);cover()},
 who(e){const w=e.dataset.w;if(!w)S.f.clear();else S.f.has(w)?S.f.delete(w):S.f.add(w);LS.set('filter',[...S.f]);drawCal()},only(e){S.f=new Set([e.dataset.w]);LS.set('filter',[...S.f]);go('calendar')},
 cat(e){S.cat=e.dataset.c;draw(1)},
 event(e){const x=events(plus(today(),-400),plus(today(),800)).find(v=>v.k===e.dataset.k);if(!x)return;const last=plus(x.e,-1),day=s=>fmt(s,{weekday:'long',month:'long',day:'numeric'});
@@ -566,14 +576,14 @@ const val=e=>e.value.trim(),C={
 pcolor:e=>put(['cfg/people',{[e.dataset.w]:{color:e.value}}]),pname:e=>val(e)&&put(['cfg/people',{[e.dataset.w]:{name:val(e)}}]),
 fname:e=>val(e)&&put(['cfg/feeds',{[e.dataset.id]:{name:val(e)}}]),fwho:e=>put(['cfg/feeds',{[e.dataset.id]:{who:e.value}}]),fon:e=>put(['cfg/feeds',{[e.dataset.id]:{on:e.checked}}]),fdef(e){const id=e.dataset.id;put(['cfg/feeds',{[id]:{def:e.checked?null:false}}]);e.checked?S.off.delete(id):S.off.add(id)},
 calon(e){const id=e.dataset.id;e.checked?S.off.delete(id):S.off.add(id);
-  const m=e.closest('.cw'),b=[...m.querySelectorAll('input')],n=b.filter(x=>x.checked).length,c=m.querySelector('.chip .small');c.textContent=`${n} of ${b.length}`;c.hidden=n===b.length;
-  $('#chips').wl=chipsH();drawCal()},
+  const m=e.closest('.cw');if(m){const b=[...m.querySelectorAll('input')],n=b.filter(x=>x.checked).length,c=m.querySelector('.chip .small');c.textContent=`${n} of ${b.length}`;c.hidden=n===b.length;$('#chips').wl=chipsH()}
+  drawCal()},
 cname:e=>val(e)&&put(['cfg/cats',{[e.dataset.id]:{name:val(e)}}]),rlink:e=>put(['cfg/meals',{link:val(e)}]),msheet(e){put(['cfg/meals',{sheet:val(e)||null}]);S.mp={};S.mpErr='';S.cov=null;const t=setInterval(()=>{if(!S.q.length&&!syncing){clearInterval(t);sync(true)}},300)},rmove(e){if(!e.value)return;e.blur();move('r/'+e.dataset.key,e.value)},
 async imp(e){const f=e.files[0];if(!f)return;let t=await f.text();if(/\.csv$/i.test(f.name))t=t.split(/\r?\n/).map(x=>x.match(/^\s*(?:"((?:[^"]|"")*)"|([^,]*))/).slice(1).find(v=>v!==undefined).replace(/""/g,'"')).join('\n');const b=$('#li');b.value=[...lines(b.value),...lines(t)].join('\n');toast(`${lines(t).length} to-dos imported. Check them, then save.`)},
 demoWho(e){S.me=e.value;S.parent=S.me!=='hudson';e.blur();go('today')}};
 document.addEventListener('click',e=>{down=false;const b=e.target.closest('[data-a]');if(!e.target.closest('#nav,#burger')&&$('#nav').classList.contains('open'))A.burger();if(b&&A[b.dataset.a]){const r=b.getBoundingClientRect();A[b.dataset.a](b,e.detail?e.clientX:r.left+r.width/2,e.detail?e.clientY:r.top+r.height/2)}if(S.pop&&!e.target.closest('.cw,[data-a-change]')&&document.contains(e.target)){S.pop=null;if(S.view==='calendar')drawCal()}});
 document.addEventListener('change',e=>{const c=e.target.dataset?.aChange;if(c)C[c](e.target);if(e.target.id==='ra')$('#rt').dispatchEvent(new Event('input',{bubbles:true}))});
-document.addEventListener('input',e=>{if(e.target.id==='find'){S.find=e.target.value;drawCal()}if(e.target.id==='rt')$('#rp').innerHTML=art(artKey({t:e.target.value,art:$('#ra').value}))});
+document.addEventListener('input',e=>{if(e.target.id==='find'){S.find=e.target.value;S.pin=false;drawCal();scrollTo(0,0)}if(e.target.id==='rt')$('#rp').innerHTML=art(artKey({t:e.target.value,art:$('#ra').value}))});
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(e.target.classList?.contains('acc')&&k)S.acc[k]=e.target.open;$('#main').wl=null},true);
 document.addEventListener('focusout',()=>setTimeout(()=>{if(later)draw()},0));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.pop){S.pop=null;drawCal()}if($('#party'))A.yay()}});
@@ -648,6 +658,7 @@ async function boot(){
   booting=false;if(r.me)S.offSet=0;if(!r.me){$('#main').innerHTML=`<div class="login"><h1>Could not open</h1><p style="margin:12px 0">Google Scripts sent back this message:</p><p class="late" style="white-space:normal">${esc(r.error||'No details.')}</p><button class="btn go" data-a="retry" style="margin-top:16px">Try again</button></div>`;return}S.me=r.me;S.parent=r.parent;S.email=r.email||'';take(r.docs);S.rev=r.rev;const k=LS.get('q',null);if(k?.me===S.me)S.q=k.q||[];rebuild();if(!S.offSet){S.offSet=1;S.off=new Set(Object.entries(feeds()).filter(([,f])=>f.def===false).map(([id])=>id))}draw(1);flush();sync(!Object.keys(S.ev).length);
 }
 A.retry=boot;
+{const ro=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',$('#head').offsetHeight+'px'));ro.observe($('#head'))}
 $('#burger').innerHTML=ic('menu');$('#ref').insertAdjacentHTML('afterbegin',ic('ref'));$('#reload').innerHTML=ic('ref');$('#newtodo').innerHTML=ic('plus')+'To do';
 if(location.search.includes('fresh=')){const u=new URL(location.href);u.searchParams.delete('fresh');history.replaceState(null,'',u)}
 setMode(LS.get('mode',0)||document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
