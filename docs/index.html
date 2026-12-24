@@ -133,6 +133,21 @@ dialog form>*+*,dialog .in>*+*{margin-top:16px}dialog label{display:block;font-w
 fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;padding:0 0 6px}.tog{display:flex;gap:6px;flex-wrap:wrap}.tog label{position:relative;margin:0}.tog input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0!important}.tog span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;border-radius:6px;border:1px solid var(--line);font-weight:400}.tog input:checked+span{border-color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--ink);font-weight:500}.tog input:focus-visible+span{outline:2px solid #2f6fb5;outline-offset:2px}
 .rew{display:grid;grid-template-columns:80px 1fr;gap:16px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:14px}.rew svg{width:80px;height:80px}.rew>div>*+*{margin-top:10px}
 #toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 10px 6px 16px;z-index:80;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);min-height:48px;font-size:15px}#toast button{font-weight:600;text-decoration:underline;min-height:40px;padding:0 8px}
+.ldr{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.ldr-i{width:136px;height:136px;margin-bottom:6px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18));animation:ldrPop .55s cubic-bezier(.3,1.6,.5,1) both,ldrBob 2.6s ease-in-out 1.2s infinite}
+[data-mode=dark] .ldr-i rect{fill:#2a3036}
+.ldr-i .r,.ldr-i .w{stroke-dasharray:1;stroke-dashoffset:1;animation:ldrDraw .55s ease-out .3s forwards}.ldr-i .w{animation-duration:.7s;animation-delay:.7s}
+.ldr-i circle{transform-box:fill-box;transform-origin:center bottom;animation:ldrDot 1.3s cubic-bezier(.4,0,.4,1) infinite}
+.ldr-i circle:nth-of-type(1){animation-delay:1.3s}.ldr-i circle:nth-of-type(2){animation-delay:1.45s}.ldr-i circle:nth-of-type(3){animation-delay:1.6s}.ldr-i circle:nth-of-type(4){animation-delay:1.75s}
+.ldr-t{font-size:22px;font-weight:600;letter-spacing:-.015em;animation:ldrUp .5s ease-out .5s both}
+.ldr-s{color:var(--mute);font-size:15px;max-width:300px;min-height:1.5em;transition:opacity .25s}.ldr-s.out{opacity:0}
+@keyframes ldrPop{from{opacity:0;transform:scale(.6) rotate(-8deg)}}
+@keyframes ldrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ldrDraw{to{stroke-dashoffset:0}}
+@keyframes ldrDot{0%,60%,100%{transform:translateY(0) scale(1,1)}22%{transform:translateY(-28px) scale(.9,1.12)}45%{transform:translateY(0) scale(1.25,.75)}}
+@keyframes ldrUp{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.ldr-i,.ldr-t{animation:none}.ldr-i .r,.ldr-i .w{animation:none;stroke-dashoffset:0}.ldr-i circle{animation:ldrFade 1.6s ease-in-out infinite}.ldr-i circle:nth-of-type(n){transform:none}}
+@keyframes ldrFade{50%{opacity:.35}}
 .login{max-width:400px;margin:10vh auto}.login form>*+*{margin-top:14px}.login input{font-size:20px;letter-spacing:.12em;text-transform:uppercase}
 /* Juliette */
 body.kid{background:var(--kc)}body.kid main{color:var(--kt);max-width:900px}body.kid main,#party{font-family:Lexend,system-ui,sans-serif}body.kid h1,#party h1{font-weight:700;line-height:1.1}body.kid h2{font-weight:600}body.kid h1{font-size:clamp(38px,9vw,64px)}body.kid h2{font-size:28px;margin:30px 0 12px;border:0}.k,.say{font-family:inherit}
@@ -152,7 +167,7 @@ body.kid{background:var(--kc)}body.kid main{color:var(--kt);max-width:900px}body
 .bal{position:absolute;bottom:-160px;width:80px;animation:rise 6s linear infinite}
 @keyframes pop{from{transform:scale(0) rotate(-14deg)}}@keyframes sway{50%{transform:rotate(7deg) translateY(-14px)}}@keyframes rise{to{transform:translateY(calc(-100vh - 330px)) rotate(12deg)}}
 </style>
-<main id="main"><p class="mute">Opening Westerman Life&#8230;</p></main>
+<main id="main"><div class="ldr" role="status" aria-live="polite"><svg class="ldr-i" aria-hidden="true" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1b1f24"/><path class="r" pathLength="1" d="M128 214L256 118l128 96" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path class="w" pathLength="1" d="M146 250l40 140 70-104 70 104 40-140" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="438" r="14" fill="#2f5f94"/><circle cx="238" cy="438" r="14" fill="#a03a5e"/><circle cx="280" cy="438" r="14" fill="#b0601f"/><circle cx="322" cy="438" r="14" fill="#6a4c9c"/></svg><div class="ldr-t">Westerman Life</div><div class="ldr-s" data-cycle>Opening the front door&#8230;</div></div></main>
 <style>
 footer{border-top:1px solid var(--line);background:var(--bg);color:var(--ink);padding:14px max(3vw,16px) calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;font-family:"Instrument Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
 .fb{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:132px;padding:0 12px;border:1px solid var(--line);border-radius:17px;font-size:13px;font-weight:500;background:var(--card)}.fb svg{width:15px;height:15px}.fb:hover{border-color:var(--edge)}
@@ -203,7 +218,7 @@ const CFG=window.WL_CONFIG||{},LIVE=!!(CFG.API_URL&&CFG.CLIENT_ID);
 let IDT=LS.get('idt',null),gisP=null,waiting=[];
 const jwtExp=j=>{try{return JSON.parse(atob(j.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000}catch{return 0}};
 function gis(){return gisP||=new Promise((ok,no)=>{if(window.google?.accounts?.id)return ok();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=()=>{gisP=null;no(new Error('gsi'))};document.head.append(sc)}).then(()=>google.accounts.id.initialize({client_id:CFG.CLIENT_ID,auto_select:!LS.get('noauto',0),itp_support:true,use_fedcm_for_prompt:true,
-  callback:r=>{IDT={jwt:r.credential,exp:jwtExp(r.credential)};LS.set('idt',IDT);LS.del('noauto');if(!S.me)screen('<h1>Signing in\u2026</h1><p class="mute" style="margin-top:12px">Opening Westerman Life. The first time can take up to 30 seconds.</p>');const w=waiting;waiting=[];w.forEach(f=>f(IDT.jwt));if(!S.me)boot()}}))}
+  callback:r=>{IDT={jwt:r.credential,exp:jwtExp(r.credential)};LS.set('idt',IDT);LS.del('noauto');if(!S.me)screen(loader('Signing you in\u2026'));const w=waiting;waiting=[];w.forEach(f=>f(IDT.jwt));if(!S.me)boot()}}))}
 let booting=false,renew=0;
 function idToken(){if(IDT&&IDT.exp-Date.now()>120000)return Promise.resolve(IDT.jwt);
     return gis().then(()=>new Promise(ok=>{waiting.push(ok);if(waiting.length>1)return;
@@ -648,6 +663,9 @@ async function demoApi(text){
 }
 /* ---------- Start ---------- */
 function setMode(m){document.documentElement.dataset.mode=m;$('#mdark').setAttribute('aria-pressed',m==='dark');$('#mlight').setAttribute('aria-pressed',m!=='dark')}
+function loader(m){return `<div class="ldr" role="status" aria-live="polite"><svg class="ldr-i" aria-hidden="true" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1b1f24"/><path class="r" pathLength="1" d="M128 214L256 118l128 96" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path class="w" pathLength="1" d="M146 250l40 140 70-104 70 104 40-140" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="438" r="14" fill="#2f5f94"/><circle cx="238" cy="438" r="14" fill="#a03a5e"/><circle cx="280" cy="438" r="14" fill="#b0601f"/><circle cx="322" cy="438" r="14" fill="#6a4c9c"/></svg><div class="ldr-t">Westerman Life</div><div class="ldr-s" data-cycle>${esc(m)}</div></div>`}
+const LDR_MSGS=['Opening the front door\u2026','Gathering the calendars\u2026','Checking the to-do lists\u2026','Peeking at the weather\u2026','Setting the dinner table\u2026','Fluffing the pillows\u2026','Almost there\u2026'];
+setInterval(()=>{const s=document.querySelector('.ldr-s[data-cycle]');if(!s)return;const i=((+s.dataset.i||0)+1)%LDR_MSGS.length;s.dataset.i=i;s.classList.add('out');setTimeout(()=>{s.textContent=LDR_MSGS[i];s.classList.remove('out')},250)},1900);
 function screen(h){S.me=null;shown='';$('#main').wl=null;document.body.className='';$('#main').innerHTML=`<div class="login">${h}</div>`}
 function signIn(msg){if(!LIVE)return;screen(`<h1>Westerman Life</h1><p class="mute" style="margin:12px 0 22px">Sign in with your Google account.</p><div id="gbtn" style="min-height:44px"></div><p class="late" style="white-space:normal;margin-top:14px" role="alert">${esc(msg||'')}</p>`);
   gis().then(()=>{google.accounts.id.renderButton($('#gbtn'),{theme:'outline',size:'large',shape:'rectangular',text:'signin_with',width:300});if(!LS.get('noauto',0))try{google.accounts.id.prompt()}catch{}}).catch(()=>{$('#gbtn').textContent='Could not reach Google. Check your connection, then reload.'})}
