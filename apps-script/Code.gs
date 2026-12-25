@@ -252,13 +252,24 @@ function apply_(me, parent, ops, since) {
   } finally { lock.releaseLock(); }
 }
 
-/** Hudson can tick things off and add his own to-dos. He cannot move, edit or delete. */
+/** Hudson can tick things off and make his own to-dos and lists. He can edit and delete what he made,
+    and edit what a parent made only when they checked "Check to allow Hudson to edit". */
 function kidMay_(me, path, was, d) {
-  if (d === null) return false;
-  var keys = Object.keys(d), kind = path.split('/')[0], ok = function (list) {
+  var kind = path.split('/')[0], mine = !!was && was.by === me, same = function (a, b) { return JSON.stringify(a || null) === JSON.stringify(b || null); };
+  if (d === null) return (kind === 'i' || kind === 'l') && mine;
+  var keys = Object.keys(d), ok = function (list) {
     return keys.every(function (k) { return list.indexOf(k) >= 0; });
   };
-  if (kind === 'i') return was ? ok(['done', 'sc']) : d.who === me && ok(['t', 'who', 'date', 'done', 'o', 'subs']);
+  var keepsOwner = function () { return !('by' in d) && !('kid' in d) && (!('who' in d) || same(d.who, was.who)) && (!('also' in d) || same(d.also, was.also)) && (!('shared' in d) || same(d.shared, was.shared)); };
+  if (kind === 'i') {
+    if (!was) { if (d.who !== me || !ok(['t', 'who', 'date', 'done', 'o', 'subs', 'by'])) return false; d.by = me; return true; }
+    if (mine || was.kid) return keepsOwner();
+    return ok(['done', 'sc']);
+  }
+  if (kind === 'l') {
+    if (!was) { if (!same(d.who, [me]) || 'kid' in d || 'also' in d || 'shared' in d) return false; d.by = me; return true; }
+    return (mine || !!was.kid) && keepsOwner();
+  }
   if (kind === 'r') {
     var part = path.slice(2).split('~');               // list ~ original day ~ person
     if (!ok(['l', 'who', 'od', 'date', 'checks'])) return false;
