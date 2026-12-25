@@ -26,9 +26,12 @@ function doPost(e) {
 
 /** The one door the website uses. Takes and returns JSON text. */
 function api_(text) {
-  var q = JSON.parse(text), a = q.a || {}, id = email_(q.idToken);
-  if (id.fail) return JSON.stringify({ auth: false, reason: id.fail });
-  if (q.f === 'login') return JSON.stringify(login_(id.email, a.code));
+  var q = JSON.parse(text), a = q.a || {};
+  if (q.f === 'logout') { if (q.s) endSess_(q.s); return JSON.stringify({ ok: true }); }
+  var id = q.s ? sess_(q.s) : email_(q.idToken);
+  if (id.fail) return JSON.stringify({ auth: false, reason: id.fail, sess: q.s ? false : undefined });
+  var give = !q.s;                                   // signed in with Google just now: hand back a pass that keeps this device signed in
+  if (q.f === 'login') { var lr = login_(id.email, a.code); if (give && lr.ok) lr.sess = newSess_(id.email); return JSON.stringify(lr); }
   var me = who_(id.email);
   if (!me) return JSON.stringify({ auth: false, code: true, email: id.email });
   var parent = PARENTS.indexOf(me) >= 0, out;
@@ -43,6 +46,7 @@ function api_(text) {
     case 'newcode': out = parent ? newCode_(a.who) : { error: 'Parents only' }; break;
     default: out = { error: 'Unknown request' };
   }
+  if (give && out && !out.error) out.sess = newSess_(id.email);
   return JSON.stringify(out);
 }
 
@@ -76,6 +80,28 @@ function email_(idToken) {
   }
   return { email: email };
 }
+
+/* ---------- Staying signed in ----------
+   After one Google sign-in, each device gets its own pass, good for 180 days and renewed as it's used,
+   so nobody has to go through Google (or its "confirm the number" check) every time they open the app. */
+var SESS_DAYS = 180;
+function sessKey_(t) { return 'sx_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t)).slice(0, 40); }
+function newSess_(email) {
+  var t = Utilities.getUuid() + Utilities.getUuid(), p = props_(), now = Date.now();
+  p.setProperty(sessKey_(t), JSON.stringify({ e: email, x: now + SESS_DAYS * 864e5 }));
+  if (Math.random() < 0.1) { var all = p.getProperties(); for (var k in all) if (k.indexOf('sx_') === 0) { try { if (JSON.parse(all[k]).x < now) p.deleteProperty(k); } catch (e) { p.deleteProperty(k); } } }
+  return t;
+}
+function sess_(t) {
+  var k = sessKey_(String(t)), cache = CacheService.getScriptCache(), hit = cache.get(k);
+  if (hit) return { email: hit };
+  var raw = props_().getProperty(k), s = raw ? JSON.parse(raw) : null, now = Date.now();
+  if (!s || s.x < now) { if (raw) props_().deleteProperty(k); return { fail: 'Please sign in with Google again.' }; }
+  if (s.x - now < (SESS_DAYS - 7) * 864e5) { s.x = now + SESS_DAYS * 864e5; props_().setProperty(k, JSON.stringify(s)); }
+  cache.put(k, s.e, 600);
+  return { email: s.e };
+}
+function endSess_(t) { var k = sessKey_(String(t)); props_().deleteProperty(k); CacheService.getScriptCache().remove(k); }
 
 function who_(email) {
   var owner = props_().getProperty('owner') || String(Session.getEffectiveUser().getEmail() || '').toLowerCase();
