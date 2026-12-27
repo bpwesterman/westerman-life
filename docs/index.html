@@ -571,7 +571,7 @@ function draw(full){
 const accH=(k,icon,title,n,body,def)=>`<details class="acc" data-k="${k}" ${(S.acc[k]??def)?'open':''}><summary><h2>${icon}<span>${title}</span>${n?`<span class="cnt">${n}</span>`:''}${ic('dn')}</h2></summary><div class="accb">${body}</div></details>`;
 const phoneCal=()=>`<div class="calctl pc ${S.findOpen||S.find?'finding':''}"><div class="cr1"><div class="nw"><button class="icb" data-a="dy" data-n="-7" aria-label="Back a week" title="Back a week">${ic('ll')}</button><button class="icb" data-a="dy" data-n="-1" aria-label="Previous day" title="Previous day">${ic('l')}</button><button class="btn tw" data-a="dy" data-n="0">Today</button><button class="icb" data-a="dy" data-n="1" aria-label="Next day" title="Next day">${ic('r')}</button><button class="icb" data-a="dy" data-n="7" aria-label="Ahead a week" title="Ahead a week">${ic('rr')}</button></div><span class="sp"></span><button class="icb sbtn" data-a="sfind" aria-label="Search" title="Search">${ic('find')}</button><span class="icb dpk" title="Pick a date">${ic('cal')}<input type="date" id="dpk" aria-label="Pick a date" data-a-change="dpick" value="${S.day}"></span>${kidLock()?'':`<button class="icb fbtn ${S.f.size?'act':''}" data-a="fopen" aria-label="Filter by person" aria-expanded="${!!S.fopen}" title="Filter by person">${ic('filter')}</button>`}</div>${kidLock()?'':`<div class="chips" id="chips" ${S.fopen?'':'hidden'}></div>`}<h1 id="wk" class="wkc"></h1></div><div id="cal"></div>`;
 function dayView(){const d=S.day,me=S.me,rs=runsV(d,d),td=todosV(d,d),ev=events(d,d,S.off).filter(e=>onDay(e,d)&&show(e.who));
-  $('#wk').textContent=fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'});fitWk();const p=$('#dpk');if(p&&p.value!==d)p.value=d;
+  $('#wk').textContent=fmt(d,{weekday:'long',month:'long',day:'numeric'});fitWk();const p=$('#dpk');if(p&&p.value!==d)p.value=d;
   const who=[me,...ORDER.filter(w=>w!==me)].filter(w=>show(w)),grp=who.map(w=>{const a=rs.filter(r=>has(r,w)),b=td.filter(i=>has(i,w)),n=a.reduce((s,r)=>s+(r.l.single?1:r.items.length),0)+b.length,k=a.reduce((s,r)=>s+(r.l.single?(r.done?1:0):r.n),0)+b.filter(i=>i.done).length;
       if(!a.length&&!b.length)return'';const nm=w===me?'My to-dos':w==='family'?'Family to-dos':`${esc(pn(w))}'s to-dos`;
       return`<div class="pg" style="${col(w)}">${accH('pt_'+w,`<i class="pdot"></i>`,nm,n?`${k}/${n}`:'',a.map(r=>lsH(r)).join('')+b.map(i=>tdH(i)).join('')||'<p class="empty">Nothing to do this day.</p>',w===me)}</div>`}).join('');
@@ -604,7 +604,7 @@ function findH(q){q=(q||'').trim().toLowerCase();if(!q)return'<p class="small mu
 const fitWk=()=>{const h=$('#wk');if(!h)return;let s=28;h.style.fontSize=s+'px';while(h.scrollWidth>h.clientWidth+1&&s>13){s--;h.style.fontSize=s+'px'}};addEventListener('resize',()=>fitWk());try{document.fonts.ready.then(()=>fitWk())}catch{}
 function drawCal(){
   const a=S.week,b=plus(a,6),q=S.find.trim().toLowerCase(),mo={month:'short',day:'numeric'};
-  if(!phone()){const F={weekday:'long',month:'long',day:'numeric',year:'numeric'};$('#wk').textContent=`${fmt(a,F)} to ${fmt(b,F)}`;fitWk()}
+  if(!phone()){const F={weekday:'long',month:'long',day:'numeric'};$('#wk').textContent=`${fmt(a,F)} to ${fmt(b,F)}`;fitWk()}
   if($('#chips'))paint($('#chips'),kidLock()?'':chipsH());$('.fbtn')?.classList.toggle('act',S.f.size>0);fit();
 
   if(phone())return dayView();
